@@ -52,11 +52,11 @@ TBD
 
 We use a mix of Swift and Objective-C when developing applications for iOS. New work should be done in Swift, whenever possible and appropriate. For example, if you need to write a significant amount of Objective-C code to fix a bug or extend a feature, we strongly prefer to write the same functionality in Swift, even if it costs a bit of refactoring work. 
 
-When touching existing code do your best to match the code style of the file you're working on.
+Swift code should adhere to Google's [Swift Style Guide](https://google.github.io/swift/), which is based on Apple's Swift standard library style.
 
-New Swift code should adhere to Apple's [Swift Style Guide](https://google.github.io/swift/).
+Objective-C code should follow [Apple's Conventions](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW1) and more in detail [Google's coding style](https://github.com/google/styleguide/blob/gh-pages/objcguide.md).
 
-Objective-C code should again follow [Apple's Conventions](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Conventions/Conventions.html#//apple_ref/doc/uid/TP40011210-CH10-SW1) and more in detail [Google's coding style](https://github.com/google/styleguide/blob/gh-pages/objcguide.md).
+When touching existing code match the code style of the file you're working on, unless for some reason its code style differs greatly from the guidelines listed above. In that case, consider fixing the formatting of the whole file if possible (filing a subtask on Jira) before adding new code to it.
 
 ### Releasing
 
