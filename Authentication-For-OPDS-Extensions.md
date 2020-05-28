@@ -132,6 +132,19 @@ The following values are defined for this extension.
 
 Unlike other field extensions, the `barcode_format` extension is only defined on the `login` field. It has no effect if defined on the `password` field.
 
+# Sitewide announcements
+
+An OPDS server may keep special messages to be displayed to all clients. The the Authentication For OPDS document is a convenient place to publish these messages. Our extension defines `announcements` as a list of objects, each object having the keys `id` and `content`.
+
+```
+"announcements" : [
+ { "id": "announcement1", "content": "This is announcement 1"},
+ { "id": "announcement2", "content": "This is announcement 2"}
+],
+```
+
+The `id` of an announcement should be globably unique--preferably a UUID. This lets clients easily track whether they've already displayed a given message, even if the wording of the message changes slightly over time.
+
 # Feature flags
 
 An OPDS server may wish to enable or disable certain common features of OPDS clients, or to set expectations up front as to what kind of server this is. Often this can be done by providing or omitting links with certain link relations, but when this isn't enough, a server can add a feature flag URI to the `feature_flags` extension.
