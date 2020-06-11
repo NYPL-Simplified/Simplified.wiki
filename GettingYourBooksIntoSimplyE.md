@@ -107,6 +107,16 @@ more practical to generate OPDS feeds as needed and cache them.
 
 To get your content into a SimplyE circulation manager you'll need to include some information that's not strictly required by the OPDS spec.
 
+### Language
+
+The OPDS spec doesn't require that you specify what language your books are in, but the circulation manager does require this. Without a known language, your books will be imported into the circulation manager, but they'll never be shown to any particular patrons.
+
+Use the `language` tag from Dublin Core to mention the primary language of each book in your feed, and use [ISO 639-2](https://www.loc.gov/standards/iso639-2/php/code_list.php) to encode the name of the language:
+
+```
+<dcterms:language>eng</dcterms:language>
+```
+
 ### Author sort names
 
 OPDS requires that you identify authors by name, as their name would appear on the front of a book:
