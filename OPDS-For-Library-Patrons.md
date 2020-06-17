@@ -183,6 +183,24 @@ each link SHOULD provide the same information in its `opds:holds`.
 
 If the `opds:state` is `available`, then `opds:total` SHOULD be `0`.
 
+## Understanding the fulfillment state of a book
+
+With the combination fo `opds:state` and acquisition relations, a book can generally fall in to one of 6 states:
+
+1. **Open Access:** The book can be downloaded immediately via open-access links without any loan or auth requirements.
+  - Condition: Presence of link(s) with `http://opds-spec.org/acquisition/open-access` rel.
+2. **Available to borrow:** There is no queue and the book can be borrowed immediately by a patron.
+  - Condition: `opds:state` is `available` and `http://opds-spec.org/acquisition/borrow` link is present.
+3. **Available to reserve:** The book cannot be borrowed right now, but the patron can join the queue to borrow it.
+  - Condition: `opds:state` is `unavailable` and `http://opds-spec.org/acquisition/borrow` is present.
+4. **Reserved:** The patron is currently in the queue to borrow.
+  - Condition: `opds:state` is `reserved`.
+5. **Ready to borrow:** The patron has waited through the queue and now has a hold on the book. They must borrow it before their hold expires, or they lose their spot in line.
+  - Condition: `opds:state` is `ready` and `http://opds-spec.org/acquisition/borrow` is present.
+6. **Available to access:** The patron may access the book (download, read in app, etc) either directly or indirectly immediately.
+  - Condition: `opds:state` is `available` and link(s) with `http://opds-spec.org/acquisition` rel are present. 
+
+
 ## Examples
 
 This example shows a book which is not currently available, but which
