@@ -27,7 +27,7 @@ sudo yum install libjpeg libjpeg-devel
 ```
 sudo apt-get install python-dev git postgresql python-nose python-sqlalchemy python-pip nginx
 sudo pip install virtualenv virtualenvwrapper
-sudo apt-get install libxml2-dev libxslt-dev gcc python-libxml2
+sudo apt-get install libxml2-dev libxslt-dev gcc python-libxml2 libxmlsec1-dev libxml2-dev
 
 # This is necessary for installing psycopg2 through pip
 sudo apt-get install postgresql-server-dev-9.3
