@@ -12,8 +12,11 @@ You can also choose to [deploy a Docker image](https://github.com/NYPL-Simplifie
 sudo yum install python27 python27-devel git postgresql python-nose python-sqlalchemy python-pip nginx  
 sudo pip install virtualenv virtualenvwrapper
 
+# These are necessary for installing the xmlsec module through pip.
+sudo yum install libxml2-devel xmlsec1-devel xmlsec1-openssl-devel libtool-ltdl-devel
+
 # These are necessary for installing python lxml through pip.
-sudo yum install libxml2-devel libxslt-devel gcc libxslt-python libtool-ltdl-devel xmlsec1-dev
+sudo yum install libxslt-devel gcc libxslt-python
 
 # This is necessary for installing psycopg2 through pip
 sudo yum install postgresql-devel
