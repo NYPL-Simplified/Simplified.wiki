@@ -1,0 +1,50 @@
+# Overview
+
+Charles Proxy or any other proxy software can be very useful to diagnose networking issues for a mobile app, in particular in relation to possible network or server issues, which are often hard to predict or test against. On this document we focus on Charles and iOS devices, but the approach will be similar for different proxies or different mobile platforms.
+
+# Charles Set-up
+
+1. Download it from https://www.charlesproxy.com -- There's a free trial available. After that, usage is time-boxed to 1 hour per session, and a there's a 10 second delay every time you launch it. 
+2. Enable SSL proxying by following these instructions: https://www.charlesproxy.com/documentation/using-charles/ssl-certificates/
+3. Install the certificate on your device (also described in the link above) and don't forget to change your wifi settings to point to the IP address of machine running Charles. This is also available in Charles's Help menu > "Local IP address". Also, by default Charles uses port 8888.
+4. At this point you should be able to run SimplyE and see the requests/responses that go out from your device, decrypted. If you still see them encrypted, try quitting and reopening Charles.
+
+# Focus
+
+Charles shows EVERY url your device hits. I find very useful to "focus" on the hosts that I care about and hide everything else. To do this, choose View --> "Focused Hosts..." and enter these hosts:
+
+    *.librarysimplified.org
+    *.nypl.org
+    *.bklynlibrary.org
+    (or any other library you are testing against)
+
+This way you Charles will highlight requests to those hosts and hide everything else under "Other Hosts."
+
+# Response Rewrite Set-up
+
+To test how the app behaves when requests fail (for whatever reason) it's really convenient to use the response rewrite feature that Charles offer. 
+
+1. From the Tools menu, choose "Rewrite..."
+
+![rewrite-summary](https://user-images.githubusercontent.com/289104/87107939-e62c8300-c215-11ea-887f-56afe77acc82.png)
+
+2. Click "Add" on the bottom left of the dialog to add a rewrite set. 
+3. Then add a URL you wish to rewrite. If you have used the app for a while as you were testing it out, you can just pick one of the URLs the app tried to reach. If you want to test the loading of a particular page in the app and you don't know which api call serves that page, you can clear the session with the "broom" icon in the toolbar, then load the page again on the device.
+
+For example, in the image above I added 2 locations: one for the libraries list and one for Circulation manager authentication document. 
+
+4. The bottom right of the dialog is where you specify how you want to rewrite the response. It's also possible to rewrite the requests the app sends out. The possibilities here are many. If for example you want to simulate a 500 server error, click on "Add" and enable:
+
+- Response Status --> Replace with "500 Internal Server Error"
+
+![response-status-rewrite](https://user-images.githubusercontent.com/289104/87107924-e036a200-c215-11ea-924e-8ceed9ffc980.png)
+
+- Body for Response --> Replace with any string
+
+![body-rewrite](https://user-images.githubusercontent.com/289104/87107934-e462bf80-c215-11ea-8930-7289fbccb6ae.png)
+
+At this point requests to that URL should fail and Charles should show it in its UI:
+
+![charles-main](https://user-images.githubusercontent.com/289104/87212288-9bbd0c00-c2d2-11ea-9165-3745b85aa4a8.png)
+
+Charles allows to rewrite requests and responses in pretty much whatever way you want. For example, to verify how the app behavior changes in relation to caching, you could modify the cache control headers in the response. Or you could add/remove a query param from the request to see how the server responds in real time. The possibilities are endless!
