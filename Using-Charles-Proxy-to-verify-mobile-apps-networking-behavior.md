@@ -33,7 +33,7 @@ To test how the app behaves when requests (for whatever reason) fail, it's reall
 
 For example, in the image above I added 2 locations: one for the libraries list and one for Circulation manager authentication document. 
 
-If you don't see the URL you're looking for appear, it might be because it's being cached by the app. The app has a hidden way to clear its caches: go to the Settings tab and tap 7 times in rapid succession on the version number. A "Testing" item will appear and you'll be able to wipe the caches there. (Any options available under "Testing" are officially not supported and are strictly for QA purposes only.)
+If the URL you're looking for does not appear in Charles, it might be because it's being cached by the app. The app has a hidden way to clear its caches: go to the Settings tab and tap 7 times in rapid succession on the version number. A "Testing" item will appear and you'll be able to wipe the caches there. (Any options available under "Testing" are officially not supported and are strictly for QA purposes only.)
 
 4. The bottom right of the window is where you specify how you want to rewrite the response. It's also possible to rewrite the requests the app sends out. The possibilities here are many. If for example you want to simulate a 500 server error, click on "Add" and enable:
 
