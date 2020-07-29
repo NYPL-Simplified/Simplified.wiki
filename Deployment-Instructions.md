@@ -59,6 +59,7 @@ sudo apt-get install python-numpy
     brew install pkg-config libffi
     # install virtualenv
     pip install virtualenv
+    brew install libxmlsec1
     # Add postgres executables to PATH
     export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/9.6/bin/
     ```
