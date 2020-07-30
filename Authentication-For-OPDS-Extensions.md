@@ -32,9 +32,9 @@ The color schemes supported by SimplyE are "amber", "black", "blue", "bluegray",
 
 # Web color scheme
 
-An OPDS server may use the `web_color_scheme` extension to specify the color scheme a web-based client should use when rendering that server's OPDS feeds. Web-based clients can support more color options than mobile clients, so `web_color_scheme` specifies hex values for background and foreground colors.
+An OPDS server may use the `web_color_scheme` extension to specify the color scheme a web-based client should use when rendering that server's OPDS feeds. Web-based clients can support more color options than mobile clients, so `web_color_scheme` specifies hex values for primary and secondary colors.
 
-`"web_color_scheme": { "background": "#000000", "foreground": "#ffffff" }`
+`"web_color_scheme": { "primary": "#000000", "secondary": "#ffffff" }`
 
 # Collection size
 
