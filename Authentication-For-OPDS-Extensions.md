@@ -47,17 +47,11 @@ An OPDS server MAY include a list of sitewide announcements. Announcements are f
 ]
 ```
 
-## Miscellaneous notes.
-
-It's at the client's discretion how or whether to display announcements to the end-user.
-
-The `announcements` stanza includes all currently active announcements for the server.
-
-New announcements MAY be published or removed at any time. A client that processes the `announcements` stanza MUST regularly pull the authentication document to check for changes.
-
-The `id` uniquely identifies a particular announcement even if the `content` changes. A client MAY use this information to exclude updated announcements from a notification process.
-
-OPDS servers SHOULD not serve more than three announcements at any given time, and the `content` field SHOULD not contain more than 350 characters.
+* It's at the client's discretion how or whether to display announcements to the end-user.
+* The `announcements` stanza includes all currently active announcements for the server.
+* New announcements MAY be published or removed at any time. A client that processes the `announcements` stanza MUST regularly pull the authentication document to check for changes.
+* The `id` uniquely identifies a particular announcement even if the `content` changes. A client MAY use this information to keep track of whether an announcement has been displayed to a given end-user.
+* OPDS servers SHOULD not serve more than three announcements at any given time, and the `content` field SHOULD not contain more than 350 characters.
 
 # Collection size
 
