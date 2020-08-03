@@ -36,6 +36,29 @@ An OPDS server may use the `web_color_scheme` extension to specify the color sch
 
 `"web_color_scheme": { "primary": "#000000", "secondary": "#ffffff" }`
 
+# Sitewide announcements
+
+An OPDS server MAY include a list of sitewide announcements. Announcements are formatted as a list of objects, each with a UUID `id` and a `content` string:
+
+```
+"announcements" : [
+ { "id": "cefaedd2-c9f2-4062-9002-3c99a07db73c", "content": "Announcement #1" },
+ { "id": "1a68e317-de42-4047-9fb8-e21798fa0e66", "content": "Announcement #2" },
+]
+```
+
+## Miscellaneous notes.
+
+It's at the client's discretion how or whether to display announcements to the end-user.
+
+The `announcements` stanza includes all currently active announcements for the server.
+
+New announcements MAY be published or removed at any time. A client that processes the `announcements` stanza MUST regularly pull the authentication document to check for changes.
+
+The `id` uniquely identifies a particular announcement even if the `content` changes. A client MAY use this information to exclude updated announcements from a notification process.
+
+OPDS servers SHOULD not serve more than three announcements at any given time, and the `content` field SHOULD not contain more than 350 characters.
+
 # Collection size
 
 An OPDS server may use `collection_size` to advertise the number of distinct items of content available to a typical user of its collection.
