@@ -2,12 +2,12 @@
 
 For any app on the App Store, it is possible to install it on devices that run a version of iOS that is older than the minimum that the app requires. There are however a few requirements:
 
-- you must have had installed the app beforehand. You can circumvent this easily by simply installing it on a newer device that does support the minimum app version, and _then_ go about installing it on the old device.
 - The app MUST have supported at some point the iOS version of the device you're installing it on. There's no way around this.
+- You must have had installed the app beforehand. You can circumvent this easily by simply installing it on a newer device that does support the minimum app version, and _then_ go about installing it on the old device.
 
 ## SimplyE
 
-Currently SimplyE supports iOS 9.3 or later. It's unclear at time of this writing what was the oldest iOS version that SimplyE##  ever supported, but let's say it's iOS 8 (*).
+Currently SimplyE supports iOS 9.3 or later. It's unclear at time of this writing what was the oldest iOS version that SimplyE ever supported, but let's say it's iOS 8 (*).
 
 Trying to install SimplyE on anything lower than iOS 8 (*) will not work. Period.
 
