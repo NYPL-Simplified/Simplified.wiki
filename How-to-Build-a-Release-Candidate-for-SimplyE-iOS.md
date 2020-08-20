@@ -10,7 +10,7 @@ Currently we do not have CI for SimplyE on iOS, although it's something that is 
 3. Verify the version and build number are correct, if not fix it and push it.
 4. Create a new release branch, e.g. `git checkout -b release/3.6.0` and push it upstream.
 5. Follow the [instructions for building third party dependencies](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/README.md).
-    - If you see changes related to any submodule pointing to a checkin different, run `git submodule update --init`
+    - If you see git changes related to any submodule pointing to a different checkin, run `git submodule update --init`
     - If you have any changes related to cURL, OpenSSL, Adobe DRM SDK, run `./build-openssl-curl.sh`
     - `./build-carthage.sh Debug`
 6. Verify your Certificates repo is up-to-date and then run `./update-certificates.sh`
@@ -49,5 +49,4 @@ After the build is shipped there's some bookkeeping we need to do on GitHub:
     $ git push --follow-tags ## to NYPL’s remote
 ```
 5. On https://github.com/NYPL-Simplified/Simplified-iOS/releases click the last tag you just pushed, then “Edit tag”
-6. Copy title (v3.6.0) and description (the release notes you entered in `git tag`) and hit Publish
-
+6. Copy title (v3.6.0) and description (the release notes you entered in `git tag`) and hit Publish.
