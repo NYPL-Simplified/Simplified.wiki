@@ -12,7 +12,7 @@ Currently we do not have CI for SimplyE on iOS, although it's something that is 
 5. Follow the [instructions for building third party dependencies](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/README.md).
     - If you see git changes related to any submodule pointing to a different checkin, run `git submodule update --init`
     - If you have any changes related to cURL, OpenSSL, Adobe DRM SDK, run `./build-openssl-curl.sh`
-    - `./build-carthage.sh Debug`
+    - ALWAYS run `./build-carthage.sh Debug`
 6. Verify your Certificates repo is up-to-date and then run `./update-certificates.sh`
 7. `open Simplified.xcodeproj`
 8. Create a new Archive.
