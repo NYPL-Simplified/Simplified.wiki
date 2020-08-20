@@ -32,9 +32,20 @@ The [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html
 - [Effective Java](https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/)
 - [Kotlin in Action](https://www.manning.com/books/kotlin-in-action)
 
-### Releasing
+### Release Process
 
-TBD
+1. Get the sign off from QA for the build from **Joseph Dalton**
+2. Based on commit history, construct text to be shown in the _Whats new_ field on Google Play. This text should be approved by **Risa Wolf** in Jira ticket or official email for visibility.
+3. Check with **Risa Wolf** to see if there are any new screenshots that should be added to the Google Play listing.
+4. Increment version name and number, tag release branch in Github.
+5. With product team approval, run Fastlane commands to upload build to Google Play, enter approved _Whats new_ text and any new approved screenshots. Use the the release version as the internal release name.
+6. Resolve any new Google Play Console errors or warnings.
+7. Notify #Simplified channel in the NYPL Digital Slack workspace that the release has gone out.
+8. Respond to any negative Google Play Store reviews where their specific issues have been addressed in the latest release.
+
+#### Building for Release
+
+Technical release process can be found in the [SimplyE Android Readme](https://github.com/NYPL-Simplified/Simplified-Android-SimplyE#simplye)
 
 ## iOS app
 - https://github.com/NYPL-Simplified/Simplified-iOS
@@ -58,7 +69,17 @@ Objective-C code should follow [Apple's Conventions](https://developer.apple.com
 
 When touching existing code, match the code style of the file you're working on, unless for some reason its code style differs greatly from the guidelines listed above. In that case, fix the formatting of the whole file if possible (filing a subtask on Jira) before adding new code to it.
 
-### Releasing
+### Release Process
+
+1. Get the sign off from QA for the build from **Joseph Dalton**
+2. Based on commit history, construct text to be shown in the _Whats new_ field in the App Store. This text should be approved by **Risa Wolf** in Jira ticket or official email for visibility.
+3. Check with **Risa Wolf** to see if there are any new screenshots that should be added to the App Store listing.
+4. Add the approved __Whats new__ text to the App Store listing.
+5. With product team approval, manually release previously approved production build in the App Store.
+6. Notify #Simplified channel in the NYPL Digital Slack workspace that the release has gone out.
+8. Respond to any negative App Store reviews where their specific issues have been addressed in the latest release.
+
+#### Building for Release
 
 For releasing we follow the standard [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/) method of branching.
 
@@ -89,3 +110,5 @@ Currently we do not have CI for SimplyE on iOS, although it's something that is 
 - Choose no App Thinning, check Rebuild from Bitcode and Strip Swift symbols. 
 - Select Distribution certificate and follow the prompts to upload to TestFlight.
 - For release notes, check in with Product to gather the approved release notes to add to TestFlight.
+
+
