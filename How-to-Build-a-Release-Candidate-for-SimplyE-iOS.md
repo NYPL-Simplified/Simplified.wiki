@@ -26,6 +26,7 @@ Currently we do not have CI for SimplyE on iOS, although it's something that is 
     - Drag .ipa to https://console.firebase.google.com/project/simplye-nypl/appdistribution/app/ios:org.nypl.labs.SimplyE/releases
     - Add internal QA team member(s). Usually this is a QA engineer that has requested a build, but if unsure ask your team lead who should be added. DO NOT add anyone else available in Firebase without checking in with Product team first.
     - Add release notes. For QA team this can probably be a list of tickets / features. For a wider release, check in with Product.
+    - Add the .ipa build to https://github.com/NYPL-Simplified/iOS-binaries. Follow the same naming conventions used for the builds already there.
 12. For TestFlight builds:
     - Choose App Store Connect.
     - Choose no App Thinning, check Rebuild from Bitcode and Strip Swift symbols. 
