@@ -53,6 +53,9 @@ Technical release process can be found in the [SimplyE Android Readme](https://g
 ### Dependent frameworks that we maintain
 - https://github.com/NYPL-Simplified/NYPLAEToolkit
 - https://github.com/NYPL-Simplified/NYPLAudiobookToolkit
+- https://github.com/NYPL-Simplified/audiobook-ios-overdrive
+- https://github.com/NYPL-Simplified/r2-shared-swift
+- https://github.com/NYPL-Simplified/r2-streamer-swift
 - https://github.com/NYPL-Simplified/CardCreator-iOS
 - https://github.com/NYPL-Simplified/PDFRendererProvider-iOS
 - https://github.com/NYPL-Simplified/DRM-iOS-Adobe
