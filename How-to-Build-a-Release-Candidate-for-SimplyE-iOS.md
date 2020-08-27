@@ -2,7 +2,9 @@ For releasing we follow the standard [Git Flow](https://nvie.com/posts/a-success
 
 # Building and Distributing
 
-Currently we do not have CI for SimplyE on iOS, although it's something that is desired and has been discussed for the future. In the mean time we follow these steps for building and distributing a new version of SimplyE. For example let's assume we're releasing version `3.6.0`:
+Currently we do not have CI for SimplyE on iOS, although it's something that is desired and has been discussed for the future. In the mean time we follow these steps for building and distributing a new version of SimplyE. 
+
+As an example, let's assume we're releasing version `3.6.0`:
 
 1. Clone the [official Simplified-iOS repo](https://github.com/NYPL-Simplified/Simplified-iOS/)
 2. For a regular release, checkout `develop`, per Git Flow.
@@ -25,13 +27,13 @@ Currently we do not have CI for SimplyE on iOS, although it's something that is 
     - Export to disk.
     - Drag .ipa to https://console.firebase.google.com/project/simplye-nypl/appdistribution/app/ios:org.nypl.labs.SimplyE/releases
     - Add internal QA team member(s). Usually this is a QA engineer that has requested a build, but if unsure ask your team lead who should be added. DO NOT add anyone else available in Firebase without checking in with Product team first.
-    - Add release notes. For QA team this can probably be a list of tickets / features. For a wider release, check in with Product.
+    - Add release notes. For QA team this can probably be a list of tickets / features. For a wider release, [check in with Product](https://github.com/NYPL-Simplified/Simplified/wiki/Mobile-client-applications#release-process-1).
     - Add the .ipa build to https://github.com/NYPL-Simplified/iOS-binaries. Follow the same naming conventions used for the builds already there.
 12. For TestFlight builds:
     - Choose App Store Connect.
     - Choose no App Thinning, check Rebuild from Bitcode and Strip Swift symbols. 
     - Select Distribution certificate and follow the prompts to upload to TestFlight.
-    - For release notes, check in with Product to gather the approved release notes to add to TestFlight.
+    - For release notes, [check in with Product](https://github.com/NYPL-Simplified/Simplified/wiki/Mobile-client-applications#release-process-1) to gather the approved release notes to add to TestFlight.
 
 # After Distributing
 
