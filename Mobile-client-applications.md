@@ -74,11 +74,8 @@ When touching existing code, match the code style of the file you're working on,
 1. Get the sign off from QA for the RC build from **Joseph Dalton**
 2. Based on commit history, compile a detailed list of fixes that was done in the release. Send this to **Risa Wolf** (or other member of Product team) so that she can build the official __What's new__ text to be added to the App Store listing.
 3. Also double check with Product if there are any new screenshots that should be added to the App Store listing.
-4. With Product team approval, submit build to Apple for review. Hold if for manual developer release.
-5. Once it's approved, and with Product team approval, manually release build to the App Store.
-6. Notify #Simplified channel in the NYPL Digital Slack workspace that the release has gone out.
-7. Respond to any negative App Store reviews where their specific issues have been addressed in the latest release.
-
-#### Building for Release
-
-Detailed instruction on how to prepare a build for release [are available here](https://github.com/NYPL-Simplified/Simplified/wiki/How-to-Build-a-Release-Candidate-for-SimplyE-iOS).
+4. [Build the app](https://github.com/NYPL-Simplified/Simplified/wiki/How-to-Build-a-Release-Candidate-for-SimplyE-iOS) for Firebase or TestFlight distribution.
+5. With Product team approval, submit build to Apple for review. Hold for manual developer release.
+6. Once it's approved, and with Product team approval, manually release build to the App Store.
+7. Notify #Simplified channel in the NYPL Digital Slack workspace that the release has gone out.
+8. Respond to any negative App Store reviews where their specific issues have been addressed in the latest release.
