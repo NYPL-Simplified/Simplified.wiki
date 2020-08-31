@@ -91,6 +91,10 @@ All development and code review happens here on Github. These are our main proje
 * [[APIs implemented by the Metadata Wrangler|Metadata-Wrangler]]
 * [[Supporting multiple libraries on one server|MultiTenancy]]
 
+# Client architecture
+
+* [[OPDS Acquisition Spec|https://github.com/io7m/opds-acquisition-spec]]
+
 # Proposed changes
 
 * [[Wikiregistry of unique library IDs|UniqueLibraryIDs]]
