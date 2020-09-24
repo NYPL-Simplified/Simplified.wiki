@@ -155,7 +155,7 @@ Support for the Overdrive audiobook format was added to the Library Simplified s
 
 If you are signing up for Overdrive API access for the first time, you should request access to the audio API at the same time you request access to the other APIs.
 
-Go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the string `[]`.
+Go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the two-character string `[]` (a set of empty square brackets).
 
 At this point the circulation manager will start treating Overdrive audiobooks the same as audiobooks from other sources.
 
@@ -165,6 +165,6 @@ If you already have Overdrive API access, you'll need to get in touch with Overd
 
 Make a list of all libraries on the circulation manager. For each library, note the client key Overdrive provided for that library. Send this information to Overdrive support.
 
-Once Overdrive activates the audio API for all libraries on your circulation manager, go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the string `[]`.
+Once Overdrive activates the audio API for all libraries on your circulation manager, go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the two-character string `[]` (a set of empty square brackets).
 
 At this point the circulation manager will start treating Overdrive audiobooks the same as audiobooks from other sources.
