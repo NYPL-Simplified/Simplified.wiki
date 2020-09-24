@@ -146,3 +146,23 @@ https://my-circulation-manager.com/oauth_callback?provider=Overdrive&state={opti
 
 The circulation manager can then use the `{authorizationCode}` to get
 an access token to act on behalf of the patron.
+
+# Enabling audiobook support
+
+## If you don't already have Overdrive API access
+
+If you are signing up for Overdrive API access for the first time, you should request access to the audio API at the same time you request access to the other APIs.
+
+Go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the string `[]`.
+
+At this point the circulation manager will start treating Overdrive audiobooks the same as audiobooks from other sources.
+
+## If you already have Overdrive API access
+
+If you already have Overdrive API access, you'll need to get in touch with Overdrive Support and request that Overdrive API access be turned on for a circulation manager. It is not possible to have two Overdrive clients on a single circulation manager, one of which has the audio API enabled and one of which does not. For this reason, Overdrive needs to convert over every library at once on a given circulation manager.
+
+Make a list of all libraries on the circulation manager. For each library, note the client key Overdrive provided for that library. Send this information to Overdrive support.
+
+Once Overdrive activates the audio API for all libraries on your circulation manager, go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the string `[]`.
+
+At this point the circulation manager will start treating Overdrive audiobooks the same as audiobooks from other sources.
