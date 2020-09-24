@@ -149,6 +149,8 @@ an access token to act on behalf of the patron.
 
 # Enabling audiobook support
 
+Support for the Overdrive audiobook format was added to the Library Simplified system in mid-2020. Overdrive is currently migrating all libraries in the Library Simplified system that were Overdrive customers prior to mid-2020. Until this migration is complete, special steps are necessary to enable Overdrive audiobook support in your circulation manager.
+
 ## If you don't already have Overdrive API access
 
 If you are signing up for Overdrive API access for the first time, you should request access to the audio API at the same time you request access to the other APIs.
