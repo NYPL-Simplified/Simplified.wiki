@@ -153,9 +153,9 @@ Support for the Overdrive audiobook format was added to the Library Simplified s
 
 ## If you don't already have Overdrive API access
 
-If you are signing up for Overdrive API access for the first time, you should request access to the audio API at the same time you request access to the other APIs.
+If you are signing up for Overdrive API access for the first time, you will get access to the audio API at the same time you get access to the other Overdrive APIs. Just be sure to mention that your Overdrive API access is for purposes of putting your library into SimplyE.
 
-Go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the two-character string `[]` (a set of empty square brackets).
+After configuring your Overdrive collection, go into the web-based administrative interface and create a new site-wide setting called "Excluded audiobook sources". Set the value of this setting to the two-character string `[]` (a set of empty square brackets).
 
 At this point the circulation manager will start treating Overdrive audiobooks the same as audiobooks from other sources.
 
