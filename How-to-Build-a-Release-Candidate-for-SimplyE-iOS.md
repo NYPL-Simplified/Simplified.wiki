@@ -26,7 +26,7 @@ As an example, let's assume we're releasing version `3.6.0`:
     - Select the Distribution certificate and the NYPL_AdHoc_Wildcard provisioning profile.
     - Export to disk.
     - Drag .ipa to https://console.firebase.google.com/project/simplye-nypl/appdistribution/app/ios:org.nypl.labs.SimplyE/releases
-    - Add internal QA team member(s). At all times include: Risa Wolf, Joe Dalton, Sultan Mahmud, Andrew Shelton, Neeko Seeto, Michael Herzog + anybody else who requested it. If unsure ask your team lead who else should be added. DO NOT add anyone else available in Firebase without checking in with Product team first.
+    - Add `SimplyE-QA` group on firebase + anybody else who explicitly requested it. DO NOT add anyone else available in Firebase without checking in with Product team first.
     - Add release notes. For QA team this can probably be a list of tickets / features. For a wider release, [check in with Product](https://github.com/NYPL-Simplified/Simplified/wiki/Mobile-client-applications#release-process-1).
     - Add the .ipa build to https://github.com/NYPL-Simplified/iOS-binaries. Follow the same naming conventions used for the builds already there.
 12. For TestFlight builds:
