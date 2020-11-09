@@ -23,7 +23,7 @@ As an example, let's assume we're releasing version `3.6.0`:
 11. For QA builds:
     - Choose Ad-Hoc Distribution.
     - Choose no App Thinning, check Rebuild from Bitcode and Strip Swift symbols.
-    - Select the Distribution certificate and the NYPL_AdHoc_Wildcard provisioning profile.
+    - Select the Distribution certificate and the `SimplyE Ad Hoc` provisioning profile.
     - Export to disk.
     - Drag .ipa to https://console.firebase.google.com/project/simplye-nypl/appdistribution/app/ios:org.nypl.labs.SimplyE/releases
     - Add `SimplyE-QA` group on firebase + anybody else who explicitly requested it. DO NOT add anyone else available in Firebase without checking in with Product team first.
