@@ -14,7 +14,7 @@ As an example, let's assume we're releasing version `3.6.0`:
 5. Follow the [instructions for building third party dependencies](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/README.md).
     - If you see git changes related to any submodule pointing to a different checkin, run `git submodule update --init`
     - If you have any changes related to cURL, OpenSSL, Adobe DRM SDK, run `./scripts/build-openssl-curl.sh`
-    - ALWAYS run `./scripts/build-carthage.sh Debug`
+    - ALWAYS run `./scripts/build-carthage.sh`
 6. Verify your Certificates repo is up-to-date and then run `./scripts/update-certificates.sh`
 7. `open Simplified.xcodeproj`
 8. Create a new Archive.
