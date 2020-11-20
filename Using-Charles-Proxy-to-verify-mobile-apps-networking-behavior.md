@@ -16,7 +16,7 @@ Charles shows EVERY url your device hits. I find very useful to "focus" on the h
     *.librarysimplified.org
     platform.nypl.org
     https://librarysimplified.org
-    *openebooks.us
+    *.openebooks.us
     *.openebooks.net
     *.overdrive.com
     isso.nypl.org
