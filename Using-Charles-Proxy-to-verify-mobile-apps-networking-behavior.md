@@ -7,7 +7,7 @@ Charles Proxy or any other proxy software can be very useful to diagnose network
 1. Download it from https://www.charlesproxy.com -- There's a free trial available. After that, usage is time-boxed to 1 hour per session, and a there's a 10 second delay every time you launch it. 
 2. Install the required SSL certificates by following these instructions: https://www.charlesproxy.com/documentation/using-charles/ssl-certificates/ -- Note that where it says to "Set your iOS device to use Charles as its HTTP proxy in the Settings app > Wifi settings" you need to choose Manual proxying and use the IP address of the machine running Charles. The IP address is available in Charles's Help menu > "Local IP address". As of for the port, use port **8888**.
 3. In Charles, enable SSL proxying in Proxy menu > SSL Proxying Settings..., then in the Settings tab of the window that opened up, check  the "Enable SSL Proxying" checkbox and add "*" under "Include".
-4. At this point you should be able to run SimplyE and see the requests/responses that go out from your device, decrypted. If you still see them encrypted, try quitting and reopening Charles.
+4. At this point you should be able to run SimplyE and see the requests/responses that go out from your device, decrypted. If you still see them encrypted, try quitting and reopening Charles. Another useful page to diagnose SSL issues is [this one](https://www.charlesproxy.com/documentation/proxying/ssl-proxying/).
 
 # Focus
 
