@@ -14,8 +14,12 @@ Charles Proxy or any other proxy software can be very useful to diagnose network
 Charles shows EVERY url your device hits. I find very useful to "focus" on the hosts that I care about and hide everything else. To do this, choose View --> "Focused Hosts..." and enter these hosts:
 
     *.librarysimplified.org
-    *.nypl.org
-    *.bklynlibrary.org
+    platform.nypl.org
+    https://librarysimplified.org
+    *openebooks.us
+    *.openebooks.net
+    *.overdrive.com
+    isso.nypl.org
     (or any other library URLs you are testing against)
 
 This way Charles will highlight requests to those hosts and hide everything else under "Other Hosts."
