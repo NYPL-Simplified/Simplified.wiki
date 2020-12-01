@@ -1,6 +1,6 @@
 # Overview 
 
-Both SimplyE (since 3.6.2) and Open eBooks (since 1.9.0) support iOS's "Unified Logging System". This allows users of an app to access the app's logs and take a closer look at what's going on under the hood, especially if you experienced an error.
+Both SimplyE (since v3.6.2) and Open eBooks (since v1.9.0) support iOS's "Unified Logging System". This allows users of an app to access the app's logs and take a closer look at what's going on under the hood, especially if you experienced an error. You don't need to be a developer to access this.
 
 # Prerequisites
 
