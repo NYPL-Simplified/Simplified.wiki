@@ -81,6 +81,7 @@ Follow the instructions at [Install Elasticsearch with RPM](https://www.elastic.
 
 ```
 sudo yum install elasticsearch
+elasticsearch-plugin install analysis-icu
 ```
 
 Make sure Elasticsearch starts on bootup! Here's how to start it manually:
@@ -93,6 +94,7 @@ sudo systemctl start elasticsearch
 
 ```
 sudo apt-get install elasticsearch
+elasticsearch-plugin install analysis-icu
 ```
 
 Make sure Elasticsearch starts on bootup! Here's how to start it manually:
