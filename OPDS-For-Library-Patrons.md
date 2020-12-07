@@ -63,19 +63,19 @@ Three attributes are defined for the `opds:availability` element:
 
 | Attribute | Semantics | Values | Default |
 | --------- | --------- | ------ | ------- |
-| state     | The current availability state of the resource. | Four values for this attribute are defined below: `available`, `unavailable`, `reserved`, and `ready`. | `available` |
-| since     | Date when the availability state changed to the current state. | ISO 8601 date | No value |
-| until     | Date when the availability state is expected to change again. | ISO 8601 date | No value |
+| status     | The current availability status of the resource. | Four values for this attribute are defined below: `available`, `unavailable`, `reserved`, and `ready`. | `available` |
+| since     | Date when the availability status changed to the current status. | ISO 8601 date | No value |
+| until     | Date when the availability status is expected to change again. | ISO 8601 date | No value |
 
 The `opds:availability` element is OPTIONAL. If it's not present, an OPDS
 client MUST assume that the resource at the other end of the
 `atom:link` is currently available.
 
-### `opds:state` - Can I have this book?
+### `opds:status` - Can I have this book?
 
-The `opds:state` attribute is REQUIRED for an `opds:availability` element.
+The `opds:status` attribute is REQUIRED for an `opds:availability` element.
 
-These values are defined for `opds:state`:
+These values are defined for `opds:status`:
 
 * `available`: The resource is available right now. If the user is
   authenticated, this means the resource is available _to that user_ -- it
@@ -99,6 +99,9 @@ These values are defined for `opds:state`:
   user has placed a hold on the resource and is waiting in a holds
   queue.
 
+  This is not a binding promise. When the user follows the link, it may turn out that
+  the resource is in fact now available to them.
+
 * `ready`: The resource is ready for the authenticated user, but not
   for the general public. The user can acquire the resource now, but
   if they don't act soon, they will lose the opportunity.
@@ -107,29 +110,31 @@ These values are defined for `opds:state`:
   may turn out that the reservation has expired and the resource is now
   unavailable.
 
+*NOTE:* When this extension is ported to OPDS 2, "status" should be renamed to "state".
+
 ### `opds:since` and `opds:until` - When does my loan expire?
 
 The date attributes are OPTIONAL in an `opds:status` element. They are
 used to help the patron plan for the future.
 
-* If `opds:state` is `available`, then `opds:since` is the time at
+* If `opds:status` is `available`, then `opds:since` is the time at
   which the resource became available, and `opds:until` is the time at
   which the resource will no longer be available.
   
   For example, if the patron has a resource on loan, `opds:since` is the
   loan's start date and `opds:until` is the expiration date.
 
-* If `opds:state` is `unavailable`, then `opds:since` is the last time
+* If `opds:status` is `unavailable`, then `opds:since` is the last time
   at which the resource was available (probably not useful) and
   `opds:until` is the estimated time at which the resource will become
   available. The `opds:until` time may be conditional on the user
   taking some immediate action, such as putting a hold on the
   resource.
 
-* If `opds:state` is `reserved`, then `opds:since` is the time at
+* If `opds:status` is `reserved`, then `opds:since` is the time at
   which the authenticated user placed their hold, and `opds:until` is
   the _estimated_ time at which the resource will become available
-  (probably by moving into the `ready` state). This estimate can't be
+  (probably by moving into the `ready` status). This estimate can't be
   exact because it depends on the behavior of people further up in the
   hold queue.
   
@@ -137,7 +142,7 @@ used to help the patron plan for the future.
   `unavailable` resource may indicate the estimated time at which the
   resource _will_ become available if the patron joins the hold queue now,
 
-* If `opds:state` is `ready`, then `opds:since` is the time
+* If `opds:status` is `ready`, then `opds:since` is the time
   at which the resource became ready to the authenticated user,
   and `opds:until` is the time at which the resource will revert to its
   default availability (probably `unavailable`).
@@ -161,7 +166,7 @@ each link SHOULD provide the same information in its `opds:copies`.
 * `opds:available` is the number of those licenses that are available
   to patrons right now (e.g. not disabled or on loan to specific patrons).
 
-If the `opds:state` is `unavailable`, then `opds:available` SHOULD be `0`.
+If the `opds:status` is `unavailable`, then `opds:available` SHOULD be `0`.
 
 ## `opds:holds` - Where am I in line?
 
@@ -181,24 +186,24 @@ each link SHOULD provide the same information in its `opds:holds`.
 * `opds:position` is the position in that queue of the currently
   authenticated user.
 
-If the `opds:state` is `available`, then `opds:total` SHOULD be `0`.
+If the `opds:status` is `available`, then `opds:total` SHOULD be `0`.
 
 ## Understanding the fulfillment state of a book
 
-With the combination fo `opds:state` and acquisition relations, a book can generally fall in to one of 6 states:
+With the combination of `opds:status` and acquisition relations, a book can generally fall in to one of 6 states:
 
 1. **Open Access:** The book can be downloaded immediately via open-access links without any loan or auth requirements.
    - Condition: Presence of link(s) with `http://opds-spec.org/acquisition/open-access` rel.
 2. **Available to borrow:** There is no queue and the book can be borrowed immediately by a patron.
-   - Condition: `opds:state` is `available` and `http://opds-spec.org/acquisition/borrow` link is present.
+   - Condition: `opds:status` is `available` and `http://opds-spec.org/acquisition/borrow` link is present.
 3. **Available to reserve:** The book cannot be borrowed right now, but the patron can join the queue to borrow it.
-   - Condition: `opds:state` is `unavailable` and `http://opds-spec.org/acquisition/borrow` is present.
+   - Condition: `opds:status` is `unavailable` and `http://opds-spec.org/acquisition/borrow` is present.
 4. **Reserved:** The patron is currently in the queue to borrow.
-   - Condition: `opds:state` is `reserved`.
+   - Condition: `opds:status` is `reserved`.
 5. **Ready to borrow:** The patron has waited through the queue and now has a hold on the book. They must borrow it before their hold expires, or they lose their spot in line.
-   - Condition: `opds:state` is `ready` and `http://opds-spec.org/acquisition/borrow` is present.
+   - Condition: `opds:status` is `ready` and `http://opds-spec.org/acquisition/borrow` is present.
 6. **Available to access:** The patron may access the book (download, read in app, etc) either directly or indirectly immediately.
-   - Condition: `opds:state` is `available` and link(s) with `http://opds-spec.org/acquisition` rel are present. 
+   - Condition: `opds:status` is `available` and link(s) with `http://opds-spec.org/acquisition` rel are present. 
 
 
 ## Examples
@@ -212,7 +217,7 @@ link, with the relation `http://opds-spec.org/acquisition/buy`).
 <entry>
 
  <link type="application/atom+xml;type=entry;profile=opds-catalog" rel="http://opds-spec.org/acquisition/borrow" href="http://example.org/hold/1">
-   <opds:availability state="unavailable" until="2019-09-07"/>
+   <opds:availability status="unavailable" until="2019-09-07"/>
    <opds:indirectAcquisition type="application/vnd.adobe.adept+xml">
       <opds:indirectAcquisition type="application/epub+zip"/>
    </opds:indirectAcquisition>
@@ -220,7 +225,7 @@ link, with the relation `http://opds-spec.org/acquisition/buy`).
 
  <link type="text/html" rel="http://opds-spec.org/acquisition/buy" href="http://example.org/buy/1">
    <opds:price currency="EUR">10.99</opds:price>
-   <opds:availability state="unavailable" until="2019-09-07"/>
+   <opds:availability status="unavailable" until="2019-09-07"/>
    <opds:indirectAcquisition type="application/vnd.adobe.adept+xml">
       <opds:indirectAcquisition type="application/epub+zip"/>
    </opds:indirectAcquisition>
@@ -230,13 +235,13 @@ link, with the relation `http://opds-spec.org/acquisition/buy`).
 
 In this example, there are 100 people in the hold queue, 20 copies in
 total (none of them available) and the user has yet to place a hold
-for the book. The available state is `unavailable` and the `opds:until` 
+for the book. The availability status is `unavailable` and the `opds:until` 
 attribute is an estimate of how long the user will be waiting in the
 hold queue.
 
 ```
 <link ...>
-  <opds:availability state="unavailable" until="2019-09-07"/>
+  <opds:availability status="unavailable" until="2019-09-07"/>
   <opds:indirectAcquisition type="application/epub+zip"/>
   <opds:holds total="100"/>
   <opds:copies total="20" available="0"/>
@@ -245,12 +250,12 @@ hold queue.
 
 In this example, there are 93 people in the hold queue for a book, and
 87 of those people are ahead of the authenticated user. The
-availability state is `reserved` and the `opds:until` attribute gives
+availability status is `reserved` and the `opds:until` attribute gives
 the estimated time at which the book will be available to this user.
 
 ```
 <link ...>
-  <opds:availability state="reserved" until="2015-09-07"/>
+  <opds:availability status="reserved" until="2015-09-07"/>
   <opds:indirectAcquisition type="application/epub+zip"/>
   <opds:holds total="93" position="88"/>
   <opds:copies total="19" available="0"/>
@@ -260,28 +265,28 @@ the estimated time at which the book will be available to this user.
 In this example, the authenticated user is at the front of the hold
 queue but has not yet acquired a loan. The `opds:position` element is
 missing from `opds:holds`. The `opds:availability` element indicates
-that the user can get the book now (`opds:state` is `ready`) but that
+that the user can get the book now (`opds:status` is `ready`) but that
 if they don't act, they eventually lose their opportunity and have to
 place a new hold (`opds:until` gives the time at which this will
 happen).
 
 ```
 <link ...>
-  <opds:availability state="ready" since="2018-09-07" until="2018-09-10"/>
+  <opds:availability status="ready" since="2018-09-07" until="2018-09-10"/>
   <opds:holds total="59"/>
   <opds:copies total="19" available="0"/>
 </link>
 ```
 
 In this example, the user has acquired a loan for the book. Here the
-`opds:availability` element is most important. Its `opds:state`
+`opds:availability` element is most important. Its `opds:status`
 attribute is `availabile`. The `opds:since` attribute shows the time
 at which the loan was created, and the `opds:until` attribute shows
 the time at which the loan will expire.
 
 ```
 <link ...>
-  <opds:availability state="available" since="2018-09-09" until="2018-10-09"/>
+  <opds:availability status="available" since="2018-09-09" until="2018-10-09"/>
   <opds:holds total="58"/>
   <opds:copies total="19" available="0"/>
 </link>
