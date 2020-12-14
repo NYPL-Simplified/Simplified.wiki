@@ -14,7 +14,7 @@ As an example, let's assume we're releasing version `3.6.0`:
 5. Verify your Certificates repo is up-to-date.
 6. Follow the [instructions for building third party dependencies](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/README.md#building-with-adobe-drm).
     - If you see git changes related to any submodule pointing to a different checkin, run `git submodule update --init`
-    - If you have any changes related to cURL, OpenSSL, Adobe DRM SDK, run `./scripts/build-openssl-curl.sh`
+    - If you have any changes related to cURL, OpenSSL, Adobe DRM SDK, run `./scripts/adobe-rmsdk-build.sh`
     - ALWAYS run `./scripts/bootstrap-drm.sh`
 7. `open Simplified.xcodeproj`
 8. Create a new Archive.
