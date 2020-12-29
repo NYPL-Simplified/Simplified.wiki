@@ -1,6 +1,6 @@
 # Overview
 
-The [main repo for SimplyE and Open eBooks](https://github.com/NYPL-Simplified/Simplified-iOS) for iOS takes advantage of Continuous Integration / Continuous Delivery (CI/CD) to ensure consistency of its main build products and to deliver builds every time there's a commit on the `develop` branch. We use [GitHub Actions](https://docs.github.com/en/free-pro-team@latest/actions) and [bash scripts](https://github.com/NYPL-Simplified/Simplified-iOS/tree/develop/scripts) to achieve that. This document explains in detail how these pieces work together.
+The [main repo for SimplyE and Open eBooks](https://github.com/NYPL-Simplified/Simplified-iOS) for iOS takes advantage of Continuous Integration / Continuous Delivery (CI/CD) to ensure product consistency and deliver builds to stakeholders. We use [GitHub Actions](https://docs.github.com/en/free-pro-team@latest/actions) and [bash scripts](https://github.com/NYPL-Simplified/Simplified-iOS/tree/develop/scripts) to achieve that. This document explains in detail how these pieces work together.
 
 # Objectives
 
@@ -13,9 +13,12 @@ We want to ensure that SimplyE and Open eBooks can be built successfully at all 
 
 ## Facilitation of Testing
 
-We want to make available the most up-to-date version of SimplyE to our QA teams every time there's a change made to its code. To this end we have implemented the following workflow:
+We want to make available the most up-to-date version of SimplyE to our QA teams every time there's a change made to its code. To this end we have implemented the following workflows:
 
-- [Archive & Upload](#archive-and-upload-workflow): archives SimplyE, exports it for Ad-Hoc distribution, and uploads it to the [iOS-binaries repo](https://github.com/NYPL-Simplified/ios-binaries).
+- [Check Build Number](#check-build-number-workflow): makes sure that [iOS-binaries](https://github.com/NYPL-Simplified/ios-binaries) does not already have a binary with the same build number of the code we're about to build, and aborts otherwise. This workflow is triggered for every commit to `develop`.
+
+- [SimplyE Build](#simplye-build-workflow): archives SimplyE, exports it for Ad-Hoc distribution, and uploads it to the [iOS-binaries repo](https://github.com/NYPL-Simplified/ios-binaries). This workflow is triggered if the [Check Build Number](#check-build-number-workflow) workflow completes successfully.
+
 
 # Workflows in Detail
 
@@ -45,9 +48,21 @@ You'll notice that this workflow explicitly checks out the NYPLAEToolkit depende
 
 2. But... that's not enough. As you can see from our [`build-carthage.sh`](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/build-carthage.sh) script, our Carthage build is not the normal bootstrap and it's actually split in 3 steps: checkout, fetch binary of proprietary AudioEngine library, and then build Carthage. That 2nd step (AudioEngine) can only be performed after checkout, because it involves using a script that resides inside the private NYPLAEToolkit repo. And it must be performed before compiling the Carthage code. So the workaround is to manually checkout NYPLAEToolkit, invoke the `fetch-audioengine.sh` script, and only then build Carthage using the custom GitHub action discussed in the previous point.
 
-## [Archive and Upload Workflow](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/.github/workflows/archive-and-upload.yml)
+## [Check Build Number Workflow](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/.github/workflows/check-build-number.yml)
 
-This workflow is very similar to the Unit Tests workflow except it builds an archive (i.e. a device build) and it requires credentials to codesign the build for distribution within the Apple ecosystem. Currently we only export it for Ad Hoc distribution, but it would be easy to export it for App Store distribution.
+This workflow makes sure that the code we are about to build has a build number that's not present on iOS-binaries. If we already have a matching build number, we skip rebuilding it.
+
+This ensures that developers are always in charge of what's happening on the CI pipeline, and requires them to manually increase the build number in the Simplified.xcodeproj if they do want a new build to be sent out. The PR template on Simplified-iOS reminds them to bump the build number or not. E.g. you may not want to rebuild the app if you're just changing some documentation files or scripts.
+
+If this check passes, the main  [SimplyE Build](#simplye-build-workflow) workflow is triggered.
+
+### Other Approaches Regarding Managing Build Numbers
+
+We've considered to automatically increase the build number for every commit to `develop`. However this would require the CI scripts to add a commit as part of the SimplyE Build workflow (or amend an existing one), which is something that could potentially cause issues in the git history that affect everyone working on the project. There are also PRs that don't require a new build, as explained earlier. For these reasons, we decided to avoid these and other edge cases by simply putting the developer in charge of this.
+
+## [SimplyE Build Workflow](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/.github/workflows/archive-and-upload.yml)
+
+This workflow is very similar to the [Unit Tests](#unit-tests-workflow) workflow except it builds an archive (i.e. a device build) and it requires credentials to codesign the build for distribution within the Apple ecosystem. Currently we only export it for Ad Hoc distribution, but it would be easy to export it for App Store distribution.
 
 The code-signing requirements are satisfied by the [decode-install-secrets.sh](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/decode-install-secrets.sh) script. For this to work we need:
 
@@ -62,7 +77,7 @@ Obviously, `fastlane sigh` needs credentials with Apple to do its work. These ar
 At the time of this writing, Apple enforces 2FA automatically on all accounts, and it's not possible to disable it. This makes things more difficult in a CI context where there's no UI involved. To solve this problem Fastlane provides a mechanism to easily [create a login session](https://docs.fastlane.tools/best-practices/continuous-integration/#authentication-with-apple-services) with a given Apple ID. This generates a session string that you need to save into the FASTLANE_SESSION secret in the Simplified-iOS repo.
 
 **IMPORTANT**:
-This login session will eventually *expire*, so one will need to periodically update the FASTLANE_SESSION secret with a new session value. To do so the short story is that on your local dev machine you need to run:
+This login session will eventually *expire*, so one will need to periodically update the FASTLANE_SESSION secret with a new session value. To do so, on your local dev machine run:
 ```bash
 fastlane spaceauth -u APPLEID_USERNAME
 ```
