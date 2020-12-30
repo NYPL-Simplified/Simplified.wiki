@@ -30,7 +30,7 @@ Since this is the simplest of our workflows, let's use it to introduce some of t
 
 SimplyE has various dependencies from other NYPL's and 3rd party projects. We express these via git submodules and via Carthage. We use a Personal Access Token (PAT; see `secrets.IOS_DEV_CI_PAT`) to authenticate on GitHub: this is not needed on a developer machine configured with SSH keys, but since it's more difficult to configure SSH in a CI context (where you don't directly control the build machine) we resort to using a token an authentication token.
 
-This PAT is defined on the [Simplified-CI](https://github.com/simplified-ci) GitHub user: it's named "iOS Dev CI" and it has the minimum permissions needed, i.e. "repo" and "workflow" permissions.
+This PAT is defined on the [Simplified-CI](https://github.com/simplified-ci) GitHub user: it's named "iOS Dev CI" and it has the minimum permissions needed, i.e. "repo" and "workflow" scope.
 
 After fetching the code we force usage of the Xcode 11.5 toolchain, because that's the last Xcode version known to work reliably with Carthage. At the time of this writing there are only workarounds for using Carthage with Xcode 12.
 
@@ -54,7 +54,7 @@ This workflow makes sure that the code we are about to build has a build number 
 
 This ensures that developers are always in charge of what's happening on the CI pipeline, and requires them to manually increase the build number in the Simplified.xcodeproj if they do want a new build to be sent out. The PR template on Simplified-iOS reminds them to bump the build number or not. E.g. you may not want to rebuild the app if you're just changing some documentation files or scripts.
 
-If this check passes, the main  [SimplyE Build](#simplye-build-workflow) workflow is triggered.
+If this check passes, the main [SimplyE Build](#simplye-build-workflow) workflow is triggered via a [`workflow_dispatch` action](https://github.com/marketplace/actions/repository-dispatch). This action uses [a GitHub REST API](https://docs.github.com/en/free-pro-team@latest/rest/reference/actions#create-a-workflow-dispatch-event) that requires write permissions on the target repo (Simplified-iOS) for the GitHub user performing it [Simplified-CI](https://github.com/simplified-ci).
 
 ### Other Approaches Regarding Managing Build Numbers
 
