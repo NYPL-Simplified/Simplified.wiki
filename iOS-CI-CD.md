@@ -72,7 +72,7 @@ The code-signing requirements are satisfied by the [decode-install-secrets.sh](h
 
 The upload to TestFlight is performed by `fastlane deliver`.
 
-Obviously, `fastlane` tools need credentials with Apple to do their work. These are provided via the APPLEID_USERNAME and APPLEID_PASSWORD repo secrets. The values of these secrets are related to an Apple ID that we use only for CI. With it, we created an App Store Connect user ("Library Simplified-CI") giving it the minimum set of permissions ("Developer" role and "access to certs and provisioning profiles") so that Fastlane `sigh` can work.
+Obviously, `fastlane` tools need credentials with Apple to do their work. These are provided via the APPLEID_USERNAME and APPLEID_PASSWORD repo secrets. The values of these secrets are related to an Apple ID that we use only for CI. With it, we created an App Store Connect user ("Library Simplified-CI") giving it the minimum set of permissions ("Developer" role and "access to certs and provisioning profiles") so that Fastlane can work.
 
 ### CI, Apple 2 Factor Authentication, and Fastlane
 
