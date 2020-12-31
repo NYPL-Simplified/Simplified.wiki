@@ -17,7 +17,7 @@ We want to make available the most up-to-date version of SimplyE to our QA teams
 
 - [Check Build Number](#check-build-number-workflow): makes sure that [iOS-binaries](https://github.com/NYPL-Simplified/ios-binaries) does not already have a binary with the same build number of the code we're about to build, and aborts otherwise. This workflow is triggered for every commit to `develop`.
 
-- [SimplyE Build](#simplye-build-workflow): archives SimplyE, exports it for Ad-Hoc distribution, and uploads it to the [iOS-binaries repo](https://github.com/NYPL-Simplified/ios-binaries). This workflow is triggered if the [Check Build Number](#check-build-number-workflow) workflow completes successfully.
+- [SimplyE Build](#simplye-build-workflow): archives SimplyE, exports it for Ad-Hoc, and uploads it to the [iOS-binaries repo](https://github.com/NYPL-Simplified/ios-binaries). For release branches, it also uploads it to TestFlight for App Store distribution. This workflow is triggered if the [Check Build Number](#check-build-number-workflow) workflow completes successfully.
 
 
 # Workflows in Detail
@@ -62,7 +62,7 @@ We've considered to automatically increase the build number for every commit to 
 
 ## [SimplyE Build Workflow](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/.github/workflows/archive-and-upload.yml)
 
-This workflow is very similar to the [Unit Tests](#unit-tests-workflow) workflow except it builds an archive (i.e. a device build) and it requires credentials to codesign the build for distribution within the Apple ecosystem. Currently we only export it for Ad Hoc distribution, but it would be easy to export it for App Store distribution.
+The first part of this workflow is similar to the [Unit Tests](#unit-tests-workflow) workflow except it builds an archive (i.e. for physical devices) and it requires credentials to codesign the build for distribution within the Apple ecosystem. We then export it for Ad Hoc and App Store distribution, with the latter happening only if the push event was received on a `release/**` branch.
 
 The code-signing requirements are satisfied by the [decode-install-secrets.sh](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/decode-install-secrets.sh) script. For this to work we need:
 
@@ -70,7 +70,9 @@ The code-signing requirements are satisfied by the [decode-install-secrets.sh](h
 
 2. The Ad Hoc and App Store provisioning profiles. To fetch these dynamically (differently from certificates, these can frequently change) we use [Fastlane `sigh`](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/fastlane/Fastfile) (a name that says it all ;)). This is a fantastic tool that is also capable of installing the provisioning profiles so that Xcode can see them when it's time to use them. Simply copying them to the `$HOME/Library/MobileDevice/Provisioning Profiles` directory did not work in the context of GitHub Actions.
 
-Obviously, `fastlane sigh` needs credentials with Apple to do its work. These are provided via the APPLEID_USERNAME and APPLEID_PASSWORD secrets. The values of these secrets are related to an Apple ID that we use only for CI. With it we created a App Store Connect user ("Library Simplified-CI") giving it the minimum set of permissions ("Developer" role and "access to certs and provisioning profiles") so that Fastlane `sigh` can work.
+The upload to TestFlight is performed by `fastlane deliver`.
+
+Obviously, `fastlane` tools need credentials with Apple to do their work. These are provided via the APPLEID_USERNAME and APPLEID_PASSWORD repo secrets. The values of these secrets are related to an Apple ID that we use only for CI. With it, we created an App Store Connect user ("Library Simplified-CI") giving it the minimum set of permissions ("Developer" role and "access to certs and provisioning profiles") so that Fastlane `sigh` can work.
 
 ### CI, Apple 2 Factor Authentication, and Fastlane
 
@@ -82,3 +84,5 @@ This login session will eventually *expire*, so one will need to periodically up
 fastlane spaceauth -u APPLEID_USERNAME
 ```
 where APPLEID_USERNAME is the same value as the secret of the same name.
+
+In addition, `fastlane deliver` requires an "app-specific password", which is something one can create after signing in to https://appleid.apple.com. The value of this password is stored as the APPLEID_APP_SPECIFIC_PASSWORD repo secret and passed to `fastlane deliver` via the FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD env variable.
