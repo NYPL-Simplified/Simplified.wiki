@@ -2,7 +2,7 @@ On SimplyE and Open eBooks for iOS we log notable error situations to a third pa
 
 # Privacy Considerations
 
-**All data collected are anonymous**. There's no way for us to connect any data points in Crashlytics to a physical user. Notably, the barcode is one-way hashed via MD5, making it impossible for us to derive the original value from the hashed value.
+**All data collected are anonymous**. There's no way for us to connect any data points in Crashlytics to a physical user. Notably, the barcode is one-way hashed via MD5, making it impossible for us to derive the original value from the hashed value. We also remove sensitive info such as authentication tokens from the logged data.
 
 # Objectives
 
@@ -43,7 +43,7 @@ func logError(withCode code: NYPLErrorCode,
               metadata: [String: Any]? = nil) 
 ```
 
-Beside these, there are a number of additional apis that are more specific to common error situations. Most notably, there's a helper function to file network errors, handling request and response objects. This function extracts headers, status codes, et cetera, also taking care of removing sensistive info (such as authentication tokens). Refer to the class documentation for more details.
+Beside these, there are a number of additional apis that are more specific to common error situations. Refer to the class documentation for more details.
 
 ## Summaries
 
