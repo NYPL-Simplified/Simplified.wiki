@@ -90,7 +90,7 @@ All development and code review happens here on Github. These are our main proje
 * [[Our extensions|Authentication-For-OPDS-Extensions]] to the [[Authentication for OPDS spec|https://docs.google.com/document/d/1-_0HHt664bDjybtCauBJXUSDXiT-Clg1sZUVNxHyLjw/edit#heading=h.r2fysm93j6kk]]
 * [[APIs implemented by the Metadata Wrangler|Metadata-Wrangler]]
 * [[Supporting multiple libraries on one server|MultiTenancy]]
-* HasFullTableCache
+* [[The HasFullTableCache class|HasFullTableCache]]
 
 # Client architecture
 
