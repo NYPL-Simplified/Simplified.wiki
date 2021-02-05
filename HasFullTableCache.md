@@ -24,7 +24,7 @@ This means `reload_settings_if_changed` will be called very early on when proces
 
 # Updating the timestamp manually
 
-If you run SQL directly against the database, as opposed to using the ORM, the SQLAlchemy listeners won't trigger and the timestamp won't be updated. This can cause problems 
+If you run SQL directly against the database, as opposed to using the ORM, the SQLAlchemy listeners won't trigger and the timestamp won't be updated. This can cause problems if you do this while application servers are running.
 
 Run this SQL to update the timestamp manually:
 
