@@ -1,4 +1,4 @@
-`HasFullTableCache` is used for a few ORM classes where the best thing for performance is for each application server to keep the entire database in memory. Individual item lookups are delegated to the in-memory cache rather than going to the database. Some of the ORM classes that implement `HasFullTableCache` are:
+`HasFullTableCache` is used for a few ORM classes where the best thing for performance is for each application server to keep an entire database table in memory. Individual item lookups are delegated to the in-memory cache rather than going to the database. Some of the ORM classes that implement `HasFullTableCache` are:
 
 * Admin
 * AdminRole
@@ -22,3 +22,14 @@ But how does the circulation manager detect that this timestamp has changed? A m
 
 This means `reload_settings_if_changed` will be called very early on when processing basically any incoming request.
 
+# Updating the timestamp manually
+
+If you run SQL directly against the database, as opposed to using the ORM, the SQLAlchemy listeners won't trigger and the timestamp won't be updated. This can cause problems 
+
+Run this SQL to update the timestamp manually:
+
+```
+UPDATE timestamps SET finish=now() WHERE service='Site Configuration Changed' AND collection_id IS NULL;
+```
+
+This will cause all app servers to reload their full-table caches on the next request.
