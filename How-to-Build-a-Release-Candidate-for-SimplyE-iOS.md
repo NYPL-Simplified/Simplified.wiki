@@ -2,38 +2,22 @@ For releasing we follow the standard [Git Flow](https://nvie.com/posts/a-success
 
 # Building and Distributing
 
-Currently we do not have CI for SimplyE on iOS, although it's currently in development. In the mean time we follow these steps for building and distributing a new version of SimplyE. 
+Our CI takes care of building SimplyE and pushing it to both Firebase and -- for release builds -- TestFlight too. There are still a few manual steps and assumptions we need to consider though.
 
 As an example, let's assume we're releasing version `3.6.0`:
 
 1. Clone the [official Simplified-iOS repo](https://github.com/NYPL-Simplified/Simplified-iOS/)
 2. For a regular release, checkout `develop`, per Git Flow.
     - For a hotfix release, checkout `master` instead (also per Git Flow)
-3. Verify the version and build number are correct, if not fix it and push it.
-4. Create a new release branch, e.g. `git checkout -b release/3.6.0` and push it upstream.
-5. Verify your Certificates repo is up-to-date.
-6. Follow the [instructions for building third party dependencies](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/README.md#building-with-adobe-drm).
-    - If you see git changes related to any submodule pointing to a different checkin, run `git submodule update --init`
-    - If you have any changes related to cURL, OpenSSL, Adobe DRM SDK, run `./scripts/adobe-rmsdk-build.sh`
-    - ALWAYS run `./scripts/bootstrap-drm.sh`
-7. `open Simplified.xcodeproj`
-8. Create a new Archive.
-9. Verify there are no new warnings: if you do see them, either file a ticket or fix them in a PR.
-10. In Xcode Organizer, Validate the app and if all goes well Distribute it.
-11. For QA builds:
-    - Choose Ad-Hoc Distribution.
-    - Choose no App Thinning, check Rebuild from Bitcode and Strip Swift symbols.
-    - Select the Distribution certificate and the `SimplyE Ad Hoc` provisioning profile.
-    - Export to disk.
-    - Drag .ipa to https://console.firebase.google.com/project/simplye-nypl/appdistribution/app/ios:org.nypl.labs.SimplyE/releases
-    - Add `SimplyE-QA` group on firebase + anybody else who explicitly requested it. DO NOT add anyone else available in Firebase without checking in with Product team first.
-    - Add release notes. For QA team this can probably be a list of tickets / features. For a wider release, [check in with Product](https://github.com/NYPL-Simplified/Simplified/wiki/Mobile-client-applications#release-process-1).
-    - Add the .ipa build to https://github.com/NYPL-Simplified/iOS-binaries. Follow the same naming conventions used for the builds already there.
-12. For TestFlight builds:
-    - Choose App Store Connect.
-    - Choose no App Thinning, check Rebuild from Bitcode and Strip Swift symbols. 
-    - Select Distribution certificate and follow the prompts to upload to TestFlight.
+3. Create a new release branch, e.g. `git checkout -b release/simplye/3.6.0` if not present already.
+4. Verify the build number is correct and not present already on [the iOS-Binaries repo](https://github.com/NYPL-Simplified/iOS-binaries). If so, bump the build number. Push the branch upstream.
+5. This should trigger a workflow that checks if the build is already present on iOS-Binaries, and if not it kicks off the actual build. Verify that this happens.
+6. Once the build completes (this may take 30+ minutes) you should be able to see it on Firebase and TestFlight.
+7. For TestFlight builds:
     - For release notes, [check in with Product](https://github.com/NYPL-Simplified/Simplified/wiki/Mobile-client-applications#release-process-1) to gather the approved release notes to add to TestFlight.
+8. For Firebase builds (this applies to any interim QA build, not just RC builds):
+    - Add `SimplyE-QA` group on firebase + anybody else who explicitly requested it. DO NOT add anyone else available in Firebase without checking in with Product team first.
+    - Add list of tickets / features. You may refer to [this QA document](https://docs.google.com/document/d/1_vF8qYzwVU5ftTIV4KBZhYBrC8DX8oVtys_asijMcVU/edit?pli=1) for the list of completed tickets for the current release in development.
 
 # After Distributing
 
@@ -48,8 +32,8 @@ After the build is shipped there's some bookkeeping we need to do on GitHub:
 3. After both PRs are merged, remove the release branch from local and remote repos.
 4. Then and only then, tag the release at top of master:
 ```
-    $ git tag -a v3.6.0 <COMMIT-HASH-TOP-OF-MASTER>
+    $ git tag -a simplye-v3.6.0 <COMMIT-HASH-TOP-OF-MASTER>
     $ git push --follow-tags ## to NYPL’s remote
 ```
 5. On https://github.com/NYPL-Simplified/Simplified-iOS/releases click the last tag you just pushed, then “Edit tag”
-6. Copy title (v3.6.0) and description (the release notes you entered in `git tag`) and hit Publish.
+6. Add title ("SimplyE v3.6.0") and description (the release notes you entered in `git tag`) and hit Publish.
