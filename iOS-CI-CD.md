@@ -79,7 +79,7 @@ Obviously, `fastlane` tools need credentials with Apple to do their work. These 
 At the time of this writing, Apple enforces 2FA automatically on all accounts, and it's not possible to disable it. This makes things more difficult in a CI context where there's no UI involved. To solve this problem Fastlane provides a mechanism to easily [create a login session](https://docs.fastlane.tools/best-practices/continuous-integration/#authentication-with-apple-services) with a given Apple ID. This generates a session string that you need to save into the FASTLANE_SESSION secret in the Simplified-iOS repo.
 
 **IMPORTANT**:
-This login session will eventually *expire*, so one will need to periodically update the FASTLANE_SESSION secret with a new session value. To do so, on your local dev machine run:
+This login session will *expire after 1 month*, so one will need to periodically update the FASTLANE_SESSION secret with a new session value. To do so, on your local dev machine run:
 ```bash
 fastlane spaceauth -u APPLEID_USERNAME
 ```
