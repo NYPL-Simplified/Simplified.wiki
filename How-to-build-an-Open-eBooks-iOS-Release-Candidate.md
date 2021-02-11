@@ -51,5 +51,5 @@ After the build is shipped there's some bookkeeping we need to do on GitHub:
     $ git tag -a openebooks-v2.0.0 <COMMIT-HASH-TOP-OF-MASTER>
     $ git push --follow-tags ## to NYPL’s remote
 ```
-5. On https://github.com/NYPL-Simplified/Simplified-iOS/releases click the last tag you just pushed, then “Edit tag”
-6. Copy title (v2.0.0) and description (the release notes you entered in `git tag`) and hit Publish.
+5. On https://github.com/NYPL-Simplified/Simplified-iOS/releases click the last tag you just pushed, then “Edit tag”.
+6. Add title ("Open eBooks v2.0.0") and description (the release notes you entered in `git tag`) and hit Publish.
