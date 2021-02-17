@@ -33,7 +33,7 @@ sudo pip install virtualenv virtualenvwrapper
 sudo apt-get install libxml2-dev libxslt-dev gcc python-libxml2 libxmlsec1-dev libxml2-dev
 
 # This is necessary for installing psycopg2 through pip
-sudo apt-get install postgresql-server-dev-9.3
+sudo apt-get install postgresql-server-dev-9.6
 
 # Used by pillow to generate JPG thumbnails.
 sudo apt-get install libjpeg-dev
