@@ -73,7 +73,7 @@ Make sure to add the `export PATH` line to your `.bashrc` file -- this will let 
 
 ## Set up the Elasticsearch service (Circulation manager only)
 
-The circulation manager requires on Elasticsearch version 6 or later. Other components of the system don't need Elasticsearch at all.
+The circulation manager requires Elasticsearch version 6. 6.8.10, for example, is known to work. Other components of the system don't need Elasticsearch at all.
 
 ### Red Hat 
 
