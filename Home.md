@@ -54,6 +54,7 @@ All development and code review happens here on Github. These are our main proje
 * [[Contributing to the project|Contributing]]
 * [[Deployment for development|Deployment Instructions]]
 * [[Creating new server-side integrations|NewIntegrations]]
+* [[Server release process|ServerReleaseProcess]]
 
 # Deployment and Docker
   - [Deployment: Nginx &amp; uWSGI](./Deployment:-Nginx-&-uWSGI)
