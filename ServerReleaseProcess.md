@@ -17,6 +17,18 @@ We use semantic versioning for this project. Releases that include major new fun
 
 ## Prepare release notes
 
+### Grouping the notes
+
+Generally speaking, we group release notes into these categories and list them in priority order, so that the most important changes are at the front:
+
+* Breaking functionality
+* New features
+* Improvements
+* Bug fixes
+* Other changes
+
+Anything that has no visible effect on administrators or users (like refactoring) should go into "Other changes".
+
 ### NYPL Jira
 
 First, go through NYPL's Jira instance looking for server-side tickets that have been completed but don't have a release version. [Here's a good search to run.](https://jira.nypl.org/issues/?jql=project%3D%22SimplyE%202.0%22%20and%20status%20in%20(Done%2C%20%22Ready%20for%20Prod%22%2C%20%22Ready%20For%20Production%22)%20and%20fixversion%20is%20null%20and%20component%20not%20in%20(%22Android%22%2C%20%22iOS%22%2C%20%22Open%20eBooks%22%2C%20circulation-patron-web%2C%20%22Web%20Reader%22%2C%20%22Web%20-%20Web%20Reader%22%2C%20%22Server%20-%20Library_Registry%22%2C%20%22Registry%20Admin%22%2C%20%22Server%20-%20Metadata%20Wrangler%22)%20order%20by%20updated%20desc). Not every ticket you see needs to be added to the release notes--some of the tickets are tasks that didn't result in changes to the code base. 
