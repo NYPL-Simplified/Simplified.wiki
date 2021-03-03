@@ -10,7 +10,7 @@ We use semantic versioning for this project. Releases that include major new fun
 
 * Go to the [Github releases page](https://github.com/NYPL-Simplified/circulation/releases/). This page shows release notes for previous releases. You'll be reproducing the release notes format for the new release.
 * Click "Draft a new release" to go to the [new release page](https://github.com/NYPL-Simplified/circulation/releases/new).
-* The target branch is `main`.
+* The target branch is `main`; you made sure of that by merging `develop` into `main`.
 * Prepare the release notes. This is the hard part! Save your work as a draft as necessary.
 * Set the version number based on what you discovered while preparing the release notes.
 * The release title is the same as the version number.
