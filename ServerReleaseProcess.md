@@ -41,7 +41,7 @@ Make a note of when the prior release happened. This list is sorted by the date 
 
 Every code change is supposed to correspond to a ticket on nypl.jira.org, but sometimes changes slip through the cracks. That's why it's also necessary to go through the list of recently merged pull requests for [circulation](https://github.com/NYPL-Simplified/circulation/pulls?q=is%3Apr+is%3Amerged) and [core](https://github.com/NYPL-Simplified/server_core/pulls?q=is%3Apr+is%3Amerged).
 
-Each PR should mention one or more tickets on nypl.jira.org. If it doesn't, try and match the PR to one of the tickets you already wrote up. If it doesn't match any of them, the change probably went in with no ticket. Write up the change in release note format and link directly to the PR.
+Each PR should mention one or more tickets on nypl.jira.org. If it doesn't, try and match the PR to one of the tickets you already wrote up. If it matches one, add a comment to the PR linking to the ticket. If it doesn't match, the change probably went in with no ticket. Write up the change in release note format and link directly to the PR.
 
 ## Cleanup
 
