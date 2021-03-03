@@ -1,15 +1,19 @@
-# Circulation manager
+# Circulation manager release process
 
-* First, merge the `develop` branch into the `main` branch. Releases come from the `main` branch. Our goal is to have the `develop` branch ready for release at any time, so unless a specific project is ongoing this should not be a big deal.
-* Go to the [Github releases page](https://github.com/NYPL-Simplified/circulation/releases/). This page shows release notes for previous releases. You'll be reproducing this format for the notes for the new release.
+## Prepare the code
+
+Merge the `develop` branch into the `main` branch. Releases come from the `main` branch. Our goal is to have the `develop` branch ready for release at any time, so unless a specific project is ongoing this should not be a big deal.
+
+We use semantic versioning for this project. Releases that include major new functionality or have effects on backwards compatibility become feature releases (the minor version number is incremented). Almost anything else becomes a point release (the release number is incremented). However, you probably won't know whether this is a feature release until you're done preparing the release notes.
 
 ## Draft a new release
 
-* Click "Draft a new release".
-** We use semantic versioning for this project. Releases that include major new functionality or have effects on backwards compatibility become feature releases; anything else becomes a point release. _Note:_ You may not know whether this is a feature release until you prepare the release notes!
-** The target branch is `main`.
-** The release title is the same as the version number.
+* Go to the [Github releases page](https://github.com/NYPL-Simplified/circulation/releases/). This page shows release notes for previous releases. You'll be reproducing the release notes format for the new release.
+* Click "Draft a new release" to go to the [new release page](https://github.com/NYPL-Simplified/circulation/releases/new).
+* The target branch is `main`.
 * Prepare the release notes. This is the hard part! Save your work as a draft as necessary.
+* Set the version number based on what you discovered while preparing the release notes.
+* The release title is the same as the version number.
 
 ## Prepare release notes
 
