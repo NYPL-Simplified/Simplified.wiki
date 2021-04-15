@@ -22,7 +22,7 @@ The `catalogs` collection role contains a list of information about other OPDS c
 
 The `library_type` property may be present in an OPDS entry's `metadata`. It represents one or more special categories to which a library belongs. These values are drawn from the following controlled vocabulary (to be updated here as necessary):
 
-* `local` - A library that serves a small geographic 
+* `local` - A library that serves a small geographic area such as a city or town.
 * `county` - A library that serves an entire county (in a country like the US or UK that has counties).
 * `state` - A library that serves a state (in a country like the US or Australia that has states).
 * `province` - A library that serves a province (in a country like Canada that has provinces).
