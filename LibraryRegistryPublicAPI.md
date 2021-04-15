@@ -8,7 +8,7 @@ The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one t
 
 # Registration endpoint
 
-This endpoint is unusual in that it's used not by clients trying to match people to libraries, but by library circulation servers that want to participate in that matchmaking process. The link relation is `register` and the protocol is described [here](https://github.com/NYPL-Simplified/Simplified/wiki/LibraryRegistry#syncing)
+This endpoint is unusual in that it's used not by clients trying to match people to libraries, but by library circulation servers that want to participate in that matchmaking process. The link relation is `register` and the protocol is described [here](https://github.com/NYPL-Simplified/Simplified/wiki/LibraryRegistry#syncing).
 
 # Proximity endpoint
 
