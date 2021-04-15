@@ -61,7 +61,7 @@ The search endpoint is used to find libraries that are the most appropriate matc
 ## Examples
 
 * `/search?location=45,-122&q=Springfield`
-* `/search?location=41,-87&q=springfield`
+* `/search?location=41,-87&q=springfield&stage=all`
 * `/search?q=Springfield`
 * `/search?q=Springfield,%20IL`
 * `/search?q=chicago`
