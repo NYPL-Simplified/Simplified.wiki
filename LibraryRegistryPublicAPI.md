@@ -26,8 +26,8 @@ TBD.
 
 ## Examples
 
-/nearby?location=40.7769,-73.9813
-/nearby?location=29.7,-95.3
+* `/nearby?location=40.7769,-73.9813`
+* `/nearby?location=29.7,-95.3`
 
 ## Representation
 
