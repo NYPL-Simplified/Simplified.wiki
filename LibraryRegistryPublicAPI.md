@@ -21,17 +21,18 @@ TBD.
 ## Link template
 
 ```
-/nearby{?location}
+/nearby{?location,stage}
 ```
 
 ### Template variables
 
 * `location` - Required. A comma-separated pair of numbers to be interpreted as a point of latitude and longitude. As an example, `40.7769,-73.9813` refers to a point on New York's Upper West Side. Latitude and longitude may be specified to any precision, but the library registry will interpret `40,-73` as a point (off the coast of New Jersey) rather than an area.
+* `stage` - Optional. This should either be `production` or `all`. If `production`, only libraries currently in the production stage will be considered for inclusion. If `all`, all libraries will be considered for inclusion. The default is `production`.
 
 ## Examples
 
 * `/nearby?location=40.7769,-73.9813`
-* `/nearby?location=29.7,-95.3`
+* `/nearby?location=29.7,-95.3&stage=all`
 
 ## Representation
 
@@ -48,24 +49,26 @@ The search endpoint is used to find libraries that are the most appropriate matc
 ## Link template
 
 ```
-/search{?q,location}
+/search{?q,location,stage}
 ```
 
 ### Template variables
 
 * `q` - Required. A human-entered search query.
 * `location` - Optional. The current location of the human user. As with `location` in the proximity endpoint, the value must be a latitude/longitude pair.
+* `stage` - Optional. The same meaning as in the proximity endpoint.
 
 ## Examples
 
 * `/search?location=45,-122&q=Springfield`
 * `/search?location=41,-87&q=springfield`
 * `/search?q=Springfield`
+* `/search?q=Springfield,%20IL`
 * `/search?q=chicago`
 * `/search?q=11106`
-* `/search?q=texas`
+* `/search?q=texas&stage=all`
 * `/search?q=springfield%20public%20libary`
-* `/search?q=bpl`
+* `/search?q=bpl&stage=production`
 * `/search?q=Internet%20Archive`
 * `/search?q=broward%20county`
 * `/search?q=jessie%20m%20smith%20memorial`
