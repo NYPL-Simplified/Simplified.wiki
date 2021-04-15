@@ -57,14 +57,17 @@ The search endpoint is used to find libraries that are the most appropriate matc
 * `/search?location=45,-122&q=Springfield`
 * `/search?location=41,-87&q=springfield`
 * `/search?q=Springfield`
+* `/search?q=chicago`
 * `/search?q=11106`
+* `/search?q=texas`
 * `/search?q=springfield%20public%20libary`
 * `/search?q=bpl`
 * `/search?q=Internet%20Archive`
 * `/search?q=broward%20county`
 * `/search?q=jessie%20m%20smith%20memorial`
 * `/search?q=asdfasdfasdfasdf`
+* `/search?q=library`
 
 ## Representation
 
-The representation is an OPDS 2 feed that uses the custom "catalogs" role to link to other OPDS servers. You should expect a feed that contains 3-5 entries, though there may be significantly more. All appropriate matches will be transmitted in a single response; there is no pagination.
+The representation is an OPDS 2 feed that uses the custom "catalogs" role to link to other OPDS servers. You should expect a feed that contains 3-5 entries, though there may be significantly more. The most appropriate matches will be transmitted in a single feed; there is no pagination.
