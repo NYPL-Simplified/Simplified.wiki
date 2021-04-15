@@ -1,3 +1,5 @@
+
+
 The [library registry](LibraryRegistry) presents a public API for clients that are trying to match library patrons with libraries that serve them.
 
 All documents served by the library registry are OPDS 2 feeds, though the registry makes use of some extensions. Templated links are specified as per [RFC 6570](https://tools.ietf.org/html/rfc6570).
