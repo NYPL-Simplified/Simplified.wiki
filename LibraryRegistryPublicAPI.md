@@ -2,6 +2,37 @@ The [library registry](LibraryRegistry) presents a public API for clients that a
 
 All documents served by the library registry are OPDS 2 feeds, though the registry makes use of some extensions. Templated links are specified as per [RFC 6570](https://tools.ietf.org/html/rfc6570).
 
+# Representation formats
+
+Apart from the registration endpoint (which is covered elsewhere), all documents served by the library registry will either be [problem detail documents](https://tools.ietf.org/html/rfc7807) or [OPDS 2.0 catalogs](https://drafts.opds.io/opds-2.0).
+
+## Extensions to OPDS 2.0
+
+To express the special capabilities of the library registry we had to define a number of extensions to OPDS 2.0.
+
+### The `catalogs` role
+
+OPDS catalogs are designed to talk about publications, but the library registry doesn't have any books of its own. Instead, it talks about _other OPDS catalogs_. 
+
+The `catalogs` collection role contains a list of information about other OPDS catalogs. Each entry in the collection may have a `metadata` object and a `links` collection.
+
+### The `library_type` property
+
+The `library_type` property may be present in an OPDS entry's `metadata`. It represents one or more special categories to which a library belongs. These values are drawn from the following controlled vocabulary (to be updated here as necessary):
+
+* `local` - A library that serves a small geographic 
+* `county` - A library that serves an entire county (in a country like the US or UK that has counties).
+* `state` - A library that serves a state (in a country like the US or Australia that has states).
+* `province` - A library that serves a province (in a country like Canada that has provinces).
+* `national` - A library that serves an entire nation.
+* `universal` - A library that serves everyone, without geographic restriction.
+
+### The `distance` property
+
+The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's service area and the geographic point found in `location`. It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
+
+If `location` is not provided, the `distance` property will not be present. It may also be omitted for a library where "distance to the library's coverage area" doesn't make sense as a concept -- e.g. the Internet Archive.
+
 # Root endpoint
 
 The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one templated link to each of the other endpoints. Each link is given an appropriate link relation.
@@ -77,5 +108,5 @@ The search endpoint is used to find libraries that are the most appropriate matc
 
 ## Representation
 
-The representation is an OPDS 2 feed that uses the custom "catalogs" role to link to other OPDS servers. You should expect a feed that contains 3-5 entries, though there may be significantly more. The most appropriate matches will be transmitted in a single feed; there is no pagination.
+The representation is an OPDS 2 feed that uses the custom `catalogs` role to link to other OPDS servers. You should expect a feed that contains 3-5 entries, though there may be significantly more. The most appropriate matches will be transmitted in a single feed; there is no pagination.
 
