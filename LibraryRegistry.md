@@ -6,6 +6,10 @@ NYPL runs a library registry, and all libraries that participate in the SimplyE 
 
 The [original design document for the library registry](LibraryRegistryDesign) is still available.
 
+# Public API
+
+The [library registry presents a public API](LibraryRegistryPublicAPI) for clients that are trying to match library patrons with libraries that serve them.
+
 # Syncing
 
 Synchronization between the circulation manager (or equivalent) and the library registry is done through the Authentication for OPDS document. All information needed by the library registry is defined in [Authentication for OPDS Extensions](Authentication-For-OPDS-Extensions).
