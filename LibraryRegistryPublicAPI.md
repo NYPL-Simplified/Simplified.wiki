@@ -18,6 +18,17 @@ OPDS catalogs are designed to talk about publications, but the library registry 
 
 The `catalogs` collection role contains a list of information about other OPDS catalogs. Each entry in the collection may have a `metadata` object and a `links` collection.
 
+### The `location` property
+
+The `location` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link.)
+
+It is used [as defined by schema.org](https://schema.org/location). It is a [property of type Text](https://schema.org/Text).
+
+* Postal codes, states, provinces, and nations are presented as-is: e.g. “93203”, “Texas”, “United States”.
+* For cities, the abbreviation for the state or province is affixed, e.g. “Truth or Consequences, NM”
+* For counties, the string “County” and the state/province abbreviation is affixed, e.g. “Kings County, NY”.
+* No `location` is given for libraries whose service area is "everywhere", missing, or too complex to have a concise human-readable explanation.
+
 ### The `library_type` property
 
 The `library_type` property may be present in an OPDS entry's `metadata`. It represents one or more special categories to which a library belongs. These values are drawn from the following controlled vocabulary (to be updated here as necessary):
