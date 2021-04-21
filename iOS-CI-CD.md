@@ -83,6 +83,6 @@ This login session will *expire after 1 month*, so one will need to periodically
 ```bash
 fastlane spaceauth -u APPLEID_USERNAME
 ```
-where APPLEID_USERNAME is the same value as the secret of the same name.
+where APPLEID_USERNAME is the same value used for the homonymous secret (if this hasn't been shared with you, ask your mobile lead). Fastlane will then ask to enter the 2FA code with the registered mobile phone (again, ask your mobile lead for it). After that it will produce a session string, which you need to copy and enter in the FASTLANE_SESSION secret, which you can find in the [Simplified-iOS repo's Settings section](https://github.com/NYPL-Simplified/Simplified-iOS/settings/secrets), under "Secrets".
 
-In addition, `fastlane deliver` requires an "app-specific password", which is something one can create after signing in to https://appleid.apple.com. The value of this password is stored as the APPLEID_APP_SPECIFIC_PASSWORD repo secret and passed to `fastlane deliver` via the FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD env variable.
+`Fastlane deliver` also requires an "app-specific password", which is something one can create after signing in to https://appleid.apple.com. The value of this password is stored as the APPLEID_APP_SPECIFIC_PASSWORD repo secret, and shouldn't need to change. It is passed to `fastlane deliver` via the FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD env variable.
