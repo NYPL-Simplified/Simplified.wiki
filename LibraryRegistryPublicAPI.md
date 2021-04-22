@@ -58,6 +58,7 @@ The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one t
 
 ### Sample representation
 
+```
 {
    "metadata" : {
       "title" : "SimplyE Library Registry"
@@ -86,7 +87,7 @@ The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one t
       },
    ]
 }
-
+```
 
 ## Registration endpoint
 
