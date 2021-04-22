@@ -92,36 +92,36 @@ The search endpoint is used to find libraries that are the most appropriate matc
 
 ### Link relation
 
-`search`
+`search` -- see [Section 2](https://drafts.opds.io/opds-2.0#2-search) of the OPDS 2.0 spec.
 
 ### Link template
 
 ```
-/search{?q,location,stage}
+/search{?query,location,stage}
 ```
 
 #### Template variables
 
-* `q` - Required. A human-entered search query.
+* `query` - Required. A human-entered search query, as defined by the OPDS 2.0 spec.
 * `location` - Optional. The current location of the human user. As with `location` in the proximity endpoint, the value must be a latitude/longitude pair.
 * `stage` - Optional. The same meaning as in the proximity endpoint.
 
 ### Examples
 
-* `/search?location=45,-122&q=Springfield`
-* `/search?location=41,-87&q=springfield&stage=all`
-* `/search?q=Springfield`
-* `/search?q=Springfield,%20IL`
-* `/search?q=chicago`
-* `/search?q=11106`
-* `/search?q=texas&stage=all`
-* `/search?q=springfield%20public%20libary`
-* `/search?q=bpl&stage=production`
-* `/search?q=Internet%20Archive`
-* `/search?q=broward%20county`
-* `/search?q=jessie%20m%20smith%20memorial`
-* `/search?q=asdfasdfasdfasdf`
-* `/search?q=library`
+* `/search?location=45,-122&query=Springfield`
+* `/search?location=41,-87&query=springfield&stage=all`
+* `/search?query=Springfield`
+* `/search?query=Springfield,%20IL`
+* `/search?query=chicago`
+* `/search?query=11106`
+* `/search?query=texas&stage=all`
+* `/search?query=springfield%20public%20libary`
+* `/search?query=bpl&stage=production`
+* `/search?query=Internet%20Archive`
+* `/search?query=broward%20county`
+* `/search?query=jessie%20m%20smith%20memorial`
+* `/search?query=asdfasdfasdfasdf`
+* `/search?query=library`
 
 ### Representation
 
