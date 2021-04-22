@@ -18,20 +18,20 @@ OPDS catalogs are designed to talk about publications, but the library registry 
 
 The `catalogs` collection role contains a list of information about other OPDS catalogs. Each entry in the collection may have a `metadata` object and a `links` collection.
 
-### The `location` property
+### The `schema:location` property
 
-The `location` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link.)
+The `schema:location` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link.)
 
 It is used [as defined by schema.org](https://schema.org/location). It is a [property of type Text](https://schema.org/Text).
 
 * Postal codes, states, provinces, and nations are presented as-is: e.g. “93203”, “Texas”, “United States”.
 * For cities, the abbreviation for the state or province is affixed, e.g. “Truth or Consequences, NM”
 * For counties, the string “County” and the state/province abbreviation is affixed, e.g. “Kings County, NY”.
-* No `location` is given for libraries whose service area is "everywhere", missing, or too complex to have a concise human-readable explanation.
+* No `schema:location` is given for libraries whose service area is "everywhere", missing, or too complex to have a concise human-readable explanation.
 
-### The `library_type` property
+### The subject scheme for library types
 
-The `library_type` property may be present in an OPDS entry's `metadata`. It represents one or more special categories to which a library belongs. These values are drawn from the following controlled vocabulary (to be updated here as necessary):
+We've defined a controlled vocabulary for talking about different types of libraries. The URI of this scheme is `https://librarysimplified.org/terms/library-types`. Here are the valid values (to be updated as necessary):
 
 * `local` - A library that serves a small geographic area such as a city or town.
 * `county` - A library that serves an entire county (in a country like the US or UK that has counties).
@@ -40,11 +40,13 @@ The `library_type` property may be present in an OPDS entry's `metadata`. It rep
 * `national` - A library that serves an entire nation.
 * `universal` - A library that serves everyone, without geographic restriction.
 
-### The `distance` property
+We'll use the standard 'subject' feature of OPDS 2 to explain what type of library you're looking at.
 
-The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's service area and the geographic point found in `location`. It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
+### The `schema:distance` property
 
-If `location` is not provided, the `distance` property will not be present. It may also be omitted for a library where "distance to the library's coverage area" doesn't make sense as a concept -- e.g. the Internet Archive.
+The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's service area and the geographic point found in the query parameter `location`. It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
+
+If the `location` query parameter is not provided, the `distance` property will not be present in any results. It may also be omitted for a library where "distance to the library's coverage area" doesn't make sense as a concept -- e.g. the Internet Archive.
 
 # Endpoints
 
@@ -62,7 +64,7 @@ The proximity endpoint is used to find libraries near a provided geographic poin
 
 ### Link relation
 
-TBD.
+http://librarysimplified.org/terms/rel/nearby
 
 ### Link template
 
