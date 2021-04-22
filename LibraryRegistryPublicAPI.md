@@ -6,6 +6,8 @@ The [library registry](LibraryRegistry) presents a public API for clients that a
 
 Apart from the registration endpoint (which is covered elsewhere), all documents served by the library registry will either be [problem detail documents](https://tools.ietf.org/html/rfc7807) or [OPDS 2.0 catalogs](https://drafts.opds.io/opds-2.0).
 
+OPDS 2.0 catalogs will be served with the profile `http://librarysimplified.org/rel/profile/directory`, which refers to the extensions defined in this document to talk about directories of OPDS servers. That is, OPDS 2.0 catalogs served by the library registry will have a media type of `application/opds+json;profile=http://librarysimplified.org/rel/profile/directory`.
+
 Note that templated links are defined as per [RFC 6570](https://tools.ietf.org/html/rfc6570) -- the same standard used by OPDS 2.0.
 
 ## Extensions to OPDS 2.0
@@ -53,6 +55,38 @@ If the `location` query parameter is not provided, the `distance` property will 
 ## Root endpoint
 
 The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one templated link to each of the other endpoints. Each link is given an appropriate link relation.
+
+### Sample representation
+
+{
+   "metadata" : {
+      "title" : "SimplyE Library Registry"
+   },
+
+   "navigation" : [
+      {
+         "title" : "Libraries near me",
+	 "rel" : "http://librarysimplified.org/terms/rel/nearby",
+         "href" : "https://libraryregistry.librarysimplified.org/nearby{?location,stage}",
+         "type" : "application/opds+json;profile=http://librarysimplified.org/rel/profile/directory"
+      },
+
+      {
+	 "rel": "search",
+         "title": "Find my library",
+         "href" : "https://libraryregistry.librarysimplified.org/search{?query,location,stage}",
+         "type" : "application/opds+json;profile=http://librarysimplified.org/rel/profile/directory"
+      },
+
+      {
+        "rel": "register",
+        "title": "Register a library",
+        "href": "https://libraryregistry.librarysimplified.org/register",
+        "type": "application/opds+json;profile=http://librarysimplified.org/rel/profile/directory",
+      },
+   ]
+}
+
 
 ## Registration endpoint
 
