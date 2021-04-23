@@ -39,6 +39,12 @@ It is used [as defined by schema.org](https://schema.org/areaServed). It is a [p
 * For counties, the string “County” and the state/province abbreviation is affixed, e.g. “Kings County, NY”.
 * No `schema:areaServed` is given for libraries whose service area is "everywhere", missing, or too complex to have a concise human-readable explanation.
 
+### The `schema:distance` property
+
+The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's service area and the geographic point found in the query parameter `location`. It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
+
+The `distance` property will not be present in any results if the server doesn't have a user-provided point to measure distance _to_. It may also be omitted for a library where "distance to the library's `areaServed`" doesn't make sense as a concept -- e.g. the Internet Archive.
+
 ### The subject scheme for library types
 
 We've defined a controlled vocabulary for talking about different types of libraries. We'll use the standard 'subject' feature of OPDS 2 to explain what type of library you're looking at. The URI of this scheme is `http://librarysimplified.org/terms/library-types`.
@@ -57,12 +63,6 @@ Here are the valid values (to be updated as necessary):
 ```
 "subject" : [ { "name": "State library", "code": "state", "scheme": "http://librarysimplified.org/terms/library-types" } ]
 ```
-
-### The `schema:distance` property
-
-The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's service area and the geographic point found in the query parameter `location`. It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
-
-If the `location` query parameter is not provided, the `distance` property will not be present in any results. It may also be omitted for a library where "distance to the library's coverage area" doesn't make sense as a concept -- e.g. the Internet Archive.
 
 # Endpoints
 
