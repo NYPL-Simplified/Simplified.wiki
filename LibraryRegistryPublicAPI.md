@@ -6,6 +6,8 @@ The [library registry](LibraryRegistry) presents a public API for clients that a
 
 Apart from the registration endpoint (which is covered elsewhere), all documents served by the library registry will either be [problem detail documents](https://tools.ietf.org/html/rfc7807) or [OPDS 2.0 catalogs](https://drafts.opds.io/opds-2.0).
 
+## OPDS 2.0
+
 OPDS 2.0 catalogs will be served with the profile `http://librarysimplified.org/rel/profile/directory`, which refers to the extensions defined in this document to talk about directories of OPDS servers. That is, OPDS 2.0 catalogs served by the library registry will have a media type of `application/opds+json;profile=http://librarysimplified.org/rel/profile/directory`.
 
 The OPDS 2.0 JSON schema is [here](https://drafts.opds.io/schema/feed.schema.json). Because we use a custom role, a library registry feed won't validate against this schema; we can probably figure out a workaround if this is a problem. The Readium Web Publication Manifest JSON schema is [here](https://readium.org/webpub-manifest/schema/publication.schema.json), and I'd expect a library registry feed to validate against that.
@@ -24,22 +26,24 @@ OPDS catalogs are designed to talk about publications, but the library registry 
 
 The `catalogs` collection role contains a list of information about other OPDS catalogs. Each entry in the collection may have a `metadata` object and a `links` collection. 
 
-The OPDS 2.0 spec says a catalog feed "must contain at least one collection identified by the following roles: `navigation`, `publications` or `groups`." This implies that an OPDS catalog must provide direct access to books. The library registry knows about catalogs, not books, so it uses the `catalogs` role instead.
+The OPDS 2.0 spec says a catalog feed "must contain at least one collection identified by the following roles: `navigation`, `publications` or `groups`." This implies that an OPDS catalog must provide direct access to books. The library registry knows about catalogs, not books, so it uses the `catalogs` role instead. This is what stops our feeds from validating against the OPDS 2.0 schema.
 
-### The `schema:location` property
+### The `schema:areaServed` property
 
-The `schema:location` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link.)
+The `schema:areaServed` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link.)
 
-It is used [as defined by schema.org](https://schema.org/location). It is a [property of type Text](https://schema.org/Text).
+It is used [as defined by schema.org](https://schema.org/areaServed). It is a [property of type Text](https://schema.org/Text).
 
 * Postal codes, states, provinces, and nations are presented as-is: e.g. “93203”, “Texas”, “United States”.
 * For cities, the abbreviation for the state or province is affixed, e.g. “Truth or Consequences, NM”
 * For counties, the string “County” and the state/province abbreviation is affixed, e.g. “Kings County, NY”.
-* No `schema:location` is given for libraries whose service area is "everywhere", missing, or too complex to have a concise human-readable explanation.
+* No `schema:areaServed` is given for libraries whose service area is "everywhere", missing, or too complex to have a concise human-readable explanation.
 
 ### The subject scheme for library types
 
-We've defined a controlled vocabulary for talking about different types of libraries. The URI of this scheme is `https://librarysimplified.org/terms/library-types`. Here are the valid values (to be updated as necessary):
+We've defined a controlled vocabulary for talking about different types of libraries. We'll use the standard 'subject' feature of OPDS 2 to explain what type of library you're looking at. The URI of this scheme is `http://librarysimplified.org/terms/library-types`.
+
+Here are the valid values (to be updated as necessary):
 
 * `local` - A library that serves a small geographic area such as a city or town.
 * `county` - A library that serves an entire county (in a country like the US or UK that has counties).
@@ -48,7 +52,11 @@ We've defined a controlled vocabulary for talking about different types of libra
 * `national` - A library that serves an entire nation.
 * `universal` - A library that serves everyone, without geographic restriction.
 
-We'll use the standard 'subject' feature of OPDS 2 to explain what type of library you're looking at.
+#### Example
+
+```
+"subject" : [ { "name": "State library", "code": "state", "scheme": "http://librarysimplified.org/terms/library-types" } ]
+```
 
 ### The `schema:distance` property
 
