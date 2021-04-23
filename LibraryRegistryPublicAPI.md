@@ -18,7 +18,7 @@ The [Feedbooks catalog](https://catalog.feedbooks.com/catalog/index.json) is a s
 
 ## Extensions to OPDS 2.0
 
-To express the special capabilities of the library registry we had to define a number of extensions to OPDS 2.0.
+To express the special capabilities of the library registry we had to adopt a number of terms from the schema.org vocabulary (something supported natively by OPDS 2.0) as well as define a number of extensions.
 
 ### The `catalogs` role
 
