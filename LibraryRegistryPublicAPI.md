@@ -41,7 +41,7 @@ It is used [as defined by schema.org](https://schema.org/areaServed). It is a [p
 
 ### The `schema:distance` property
 
-The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's service area and the geographic point found in the query parameter `location`. It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
+The `distance` property may be present in an OPDS entry's `metadata`. It represents the distance, if known, between a library's `areaServed` and the client's geographic location (i.e. the geographic point provided in the query parameter `location`). It is used [as defined by schema.org](https://schema.org/distance). It is a [property of type Distance](https://schema.org/Distance) and its value is always given in kilometers, e.g. `301 km`.
 
 The `distance` property will not be present in any results if the server doesn't have a user-provided point to measure distance _to_. It may also be omitted for a library where "distance to the library's `areaServed`" doesn't make sense as a concept -- e.g. the Internet Archive.
 
