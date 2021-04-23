@@ -149,7 +149,7 @@ The representation is an OPDS 2 feed that uses the custom `catalogs` role to lin
 
 ### Example representation
 
-Here's a sample representation with a single OPDS server in the `catalogs` role.
+Here's a sample representation with a single OPDS server in the collection with the `catalogs` role.
 
 ```
 {
