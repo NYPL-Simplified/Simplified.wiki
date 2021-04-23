@@ -10,6 +10,8 @@ OPDS 2.0 catalogs will be served with the profile `http://librarysimplified.org/
 
 Note that templated links are defined as per [RFC 6570](https://tools.ietf.org/html/rfc6570) -- the same standard used by OPDS 2.0.
 
+The [Feedbooks catalog](https://catalog.feedbooks.com/catalog/index.json) is a solid sample implementation of OPDS 2.0. If you notice any discrepancies between the Feedbooks catalog and the OPDS served by the library registry, and the discrepancies aren't mentioned here, please let Leonard or Nick know -- the registry OPDS is more likely than the Feedbooks OPDS to be wrong.
+
 ## Extensions to OPDS 2.0
 
 To express the special capabilities of the library registry we had to define a number of extensions to OPDS 2.0.
