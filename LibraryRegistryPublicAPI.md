@@ -8,9 +8,11 @@ Apart from the registration endpoint (which is covered elsewhere), all documents
 
 OPDS 2.0 catalogs will be served with the profile `http://librarysimplified.org/rel/profile/directory`, which refers to the extensions defined in this document to talk about directories of OPDS servers. That is, OPDS 2.0 catalogs served by the library registry will have a media type of `application/opds+json;profile=http://librarysimplified.org/rel/profile/directory`.
 
+The OPDS 2.0 JSON schema is [here](https://drafts.opds.io/schema/feed.schema.json). Because we use a custom role, a library registry feed won't validate against this schema; we can probably figure out a workaround if this is a problem. The Readium Web Publication Manifest JSON schema is [here](https://readium.org/webpub-manifest/schema/publication.schema.json), and I'd expect a library registry feed to validate against that.
+
 Note that templated links are defined as per [RFC 6570](https://tools.ietf.org/html/rfc6570) -- the same standard used by OPDS 2.0.
 
-The [Feedbooks catalog](https://catalog.feedbooks.com/catalog/index.json) is a solid sample implementation of OPDS 2.0. If you notice any discrepancies between the Feedbooks catalog and the OPDS served by the library registry, and the discrepancies aren't mentioned here, please let Leonard or Nick know -- the registry OPDS is more likely than the Feedbooks OPDS to be wrong.
+The [Feedbooks catalog](https://catalog.feedbooks.com/catalog/index.json) is a solid sample implementation of OPDS 2.0. If you notice any unexplained discrepancies between the Feedbooks catalog and the OPDS served by the library registry, please let Leonard or Nick know -- the registry OPDS is more likely than the Feedbooks OPDS to be wrong.
 
 ## Extensions to OPDS 2.0
 
@@ -20,7 +22,9 @@ To express the special capabilities of the library registry we had to define a n
 
 OPDS catalogs are designed to talk about publications, but the library registry doesn't have any books of its own. Instead, it talks about _other OPDS catalogs_. 
 
-The `catalogs` collection role contains a list of information about other OPDS catalogs. Each entry in the collection may have a `metadata` object and a `links` collection.
+The `catalogs` collection role contains a list of information about other OPDS catalogs. Each entry in the collection may have a `metadata` object and a `links` collection. 
+
+The OPDS 2.0 spec says a catalog feed "must contain at least one collection identified by the following roles: `navigation`, `publications` or `groups`." This implies that an OPDS catalog must provide direct access to books. The library registry knows about catalogs, not books, so it uses the `catalogs` role instead.
 
 ### The `schema:location` property
 
@@ -56,7 +60,7 @@ If the `location` query parameter is not provided, the `distance` property will 
 
 ## Root endpoint
 
-The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one templated link to each of the other endpoints. Each link is given an appropriate link relation.
+The root endpoint is an OPDS 2 feed that contains no catalogs. It contains a `navigation` collection which includes one templated link for each of the other endpoints.
 
 ### Sample representation
 
@@ -66,7 +70,7 @@ The root endpoint is an OPDS 2 feed that contains no catalogs. It contains one t
       "title" : "SimplyE Library Registry"
    },
 
-   "navigation" : [
+   "links" : [
       {
          "title" : "Libraries near me",
 	 "rel" : "http://librarysimplified.org/terms/rel/nearby",
