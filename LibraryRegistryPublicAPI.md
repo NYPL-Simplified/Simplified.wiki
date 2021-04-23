@@ -49,7 +49,7 @@ The `distance` property will not be present in any results if the server doesn't
 
 We've defined a controlled vocabulary for talking about different types of libraries. We'll use the standard 'subject' feature of OPDS 2 to explain what type of library you're looking at. The URI of this scheme is `http://librarysimplified.org/terms/library-types`.
 
-Here are the valid values (to be updated as necessary):
+Here are the valid codes (to be updated as necessary):
 
 * `local` - A library that serves a small geographic area such as a city or town.
 * `county` - A library that serves an entire county (in a country like the US or UK that has counties).
@@ -63,6 +63,18 @@ Here are the valid values (to be updated as necessary):
 ```
 "subject" : [ { "name": "State library", "code": "state", "scheme": "http://librarysimplified.org/terms/library-types" } ]
 ```
+
+### Standard features of OPDS 2.0 used in interesting ways
+
+* Since the `catalogs` collection is full of catalogs, not books, we use the `images` subcollection to give you library logos, rather than cover images. To start with, we will deliver library logos as embedded `data:` URLs.
+
+### Link relations of interest
+
+* `http://librarysimplified.org/rel/registry/focus` - Links to an `application/geo+json` file that shows a library's service area.
+* `http://librarysimplified.org/rel/registry/eligibility` - Links to an `application/geo+json` file that shows the area in which people are _eligible_ for library service. For most libraries this is the same as the service area, but it may be larger.
+* `help` - An email address or web page provided by this library to handle patron help requests.
+
+You probably won't need these yet; the GeoJSON documents aren't used in SimplyE at present and the other links can be obtained from a library's authentication document.
 
 # Endpoints
 
@@ -133,7 +145,81 @@ http://librarysimplified.org/terms/rel/nearby
 
 ### Representation
 
-The representation is an OPDS 2 feed that uses the custom "catalogs" role to link to other OPDS servers. You should expect a feed that contains 3-5 entries.
+The representation is an OPDS 2 feed that uses the custom `catalogs` role to link to other OPDS servers. You should expect a feed that contains 3-5 entries.
+
+### Example representation
+
+Here's a sample representation with a single OPDS server in the `catalogs` role.
+
+```
+{
+   "metadata" : {
+      "title" : "Libraries near 40.7769,-73.9813"
+   },
+   "catalogs": [
+     {
+       "metadata": {
+         "title": "Brooklyn Public Library"
+         "identifier": "urn:uuid:edef2358-9f6a-4ce6-b64f-9b351ec68ac4",
+         "modified": "2021-01-12T17:48:06Z",
+         "schema:distance": "14 km.",
+	 "schema:areaServed": "Kings County, NY"
+         "subject" : [
+            {
+               "name" : "Local library",
+               "scheme" : "http://librarysimplified.org/terms/library-types",
+               "code" : "local"
+            }
+         ]
+       },
+
+       "images": [
+         {
+           "href": "data:image/png,...",
+           "type": "image/png", 
+           "height": 200, 
+           "width": 200
+         },
+       ],
+
+       "links": [
+        {
+          "href": "https://bplsimplye.bklynlibrary.org/NYBKLYN/",
+          "type": "application/atom+xml;profile=opds-catalog;kind=acquisition",
+          "rel": "http://opds-spec.org/catalog"
+        },
+        {
+          "href": "https://bplsimplye.bklynlibrary.org/NYBKLYN/authentication_document",
+          "type": "application/vnd.opds.authentication.v1.0+json"
+        },
+        {
+          "href": "https://www.bklynlibrary.org/",
+          "type": "text/html",
+          "rel": "alternate"
+        },
+        {
+          "href": "https://libraryregistry.librarysimplified.org/library/urn:uuid:edef2358-9f6a-4ce6-b64f-9b351ec68ac4/eligibility",
+          "type": "application/geo+json",
+          "rel": "http://librarysimplified.org/rel/registry/eligibility"
+        },
+        {
+          "href": "https://libraryregistry.librarysimplified.org/library/urn:uuid:edef2358-9f6a-4ce6-b64f-9b351ec68ac4/focus",
+          "type": "application/geo+json",
+          "rel": "http://librarysimplified.org/rel/registry/focus"
+        },
+        {
+          "href": "mailto:askus@bklynlibrary.org",
+          "rel": "http://librarysimplified.org/rel/designated-agent/copyright"
+        },
+        {
+          "href": "mailto:askus@bklynlibrary.org",
+          "rel": "help"
+        }
+       ]
+     },
+   ]
+}
+```
 
 ## Search endpoint
 
@@ -176,3 +262,4 @@ The search endpoint is used to find libraries that are the most appropriate matc
 
 The representation is an OPDS 2 feed that uses the custom `catalogs` role to link to other OPDS servers. You should expect a feed that contains 3-5 entries, though there may be significantly more. The most appropriate matches will be transmitted in a single feed; there is no pagination.
 
+This representation will look very similar to the representation sent by the "nearby libraries" endpoint; only the `title` will be different.
