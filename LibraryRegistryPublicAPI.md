@@ -80,7 +80,7 @@ You probably won't need these yet; the GeoJSON documents aren't used in SimplyE 
 
 ## Root endpoint
 
-The root endpoint is an OPDS 2 feed that contains no catalogs. It contains a `navigation` collection which includes one templated link for each of the other endpoints.
+The root endpoint is an OPDS 2 feed containing an empty list of `catalogs`. More importantly, it contains a `links` collection which includes one templated link for each of the other endpoints.
 
 ### Sample representation
 
