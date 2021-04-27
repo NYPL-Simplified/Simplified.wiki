@@ -30,7 +30,7 @@ The OPDS 2.0 spec says a catalog feed "must contain at least one collection iden
 
 ### The `schema:areaServed` property
 
-The `schema:areaServed` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link.)
+The `schema:areaServed` property may be present in an OPDS entry's `metadata`. It represents the geographic area serviced by a library, in a concise human-readable form. (As opposed to the much more detailed GeoJSON format available through following a link with `rel="http://librarysimplified.org/rel/registry/focus"`.)
 
 It is used [as defined by schema.org](https://schema.org/areaServed). It is a [property of type Text](https://schema.org/Text).
 
