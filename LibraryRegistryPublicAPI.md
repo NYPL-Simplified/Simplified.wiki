@@ -92,6 +92,12 @@ The root endpoint is an OPDS 2 feed that contains no catalogs. It contains a `na
 
    "links" : [
       {
+         "title": "SimplyE Library Registry",
+         "rel": "self",
+         "href": "https://libraryregistry.librarysimplified.org/",
+         "type" : "application/opds+json;profile=http://librarysimplified.org/rel/profile/directory"
+      },
+      {
          "title" : "Libraries near me",
 	 "rel" : "http://librarysimplified.org/terms/rel/nearby",
          "href" : "https://libraryregistry.librarysimplified.org/nearby{?location,stage}",
@@ -111,7 +117,9 @@ The root endpoint is an OPDS 2 feed that contains no catalogs. It contains a `na
         "href": "https://libraryregistry.librarysimplified.org/register",
         "type": "application/opds+json;profile=http://librarysimplified.org/rel/profile/directory",
       },
-   ]
+   ],
+
+   "catalogs": []
 }
 ```
 
@@ -156,6 +164,14 @@ Here's a sample representation with a single OPDS server in the collection with 
    "metadata" : {
       "title" : "Libraries near 40.7769,-73.9813"
    },
+   "links" : [
+      {
+         "title": "Libraries near 40.7769,-73.9813",
+         "rel": "self",
+         "href": "https://libraryregistry.librarysimplified.org/nearby?location=40.7769,-73.9813",
+         "type" : "application/opds+json;profile=http://librarysimplified.org/rel/profile/directory"
+      }
+   ],
    "catalogs": [
      {
        "metadata": {
