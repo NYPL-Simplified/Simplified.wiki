@@ -9,7 +9,7 @@ You can also choose to [deploy a Docker image](https://github.com/NYPL-Simplifie
 ### On Red Hat systems:
 
 ```
-sudo yum install python27 python27-devel git postgresql python-nose python-sqlalchemy python-pip nginx  
+sudo yum install python3 git postgresql python-sqlalchemy python-pip nginx  
 sudo pip install virtualenv virtualenvwrapper
 
 # These are necessary for installing the xmlsec module through pip.
@@ -28,12 +28,12 @@ sudo yum install libjpeg libjpeg-devel
 ### On Ubuntu systems:
 
 ```
-sudo apt-get install python-dev git postgresql python-nose python-sqlalchemy python-pip nginx
+sudo apt-get install python3-dev git postgresql python-sqlalchemy python-pip nginx
 sudo pip install virtualenv virtualenvwrapper
 sudo apt-get install libxml2-dev libxslt-dev gcc python-libxml2 libxmlsec1-dev libxml2-dev
 
 # This is necessary for installing psycopg2 through pip
-sudo apt-get install postgresql-server-dev-9.6
+sudo apt-get install postgresql-server-dev-12
 
 # Used by pillow to generate JPG thumbnails.
 sudo apt-get install libjpeg-dev
@@ -52,8 +52,8 @@ sudo apt-get install python-numpy
 5. Install Python, pip, virtualenv, and Postgres executables
 
     ```
-    # install python 2.7, with pip
-    brew install python2
+    # install python 3, with pip
+    brew install python3
     # install Node and NPM
     brew install node
     brew install pkg-config libffi
@@ -61,7 +61,7 @@ sudo apt-get install python-numpy
     pip install virtualenv
     brew install libxmlsec1
     # Add postgres executables to PATH
-    export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/9.6/bin/
+    export PATH=$PATH:/Applications/Postgres.app/Contents/Versions/12/bin/
     ```
 
 Make sure to add the `export PATH` line to your `.bashrc` file -- this will let you run `psql` from the command line in the future.
@@ -200,7 +200,7 @@ The next step is to create a virtual environment. To create the virtual environm
 
 ```
 $ cd circulation # Or metadata
-virtualenv -p /usr/bin/python2.7 env
+python3 -m venv env
 ```
 
 Then add the following lines to the bottom of `env/bin/activate`:
