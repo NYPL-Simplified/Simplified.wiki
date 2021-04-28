@@ -1,7 +1,5 @@
 So you're deploying your library's circulation manager. Awesome! If you'd like to get up and running quickly, we recommend using our Docker image.
 
-If you're already familiar with Docker and/or would like to contribute to our Docker builds, you can find our build files at [NYPL-Simplified/circulation-docker](https://github.com/NYPL-Simplified/circulation-docker).
-
 ## Contents:
 - Running the Circulation Manager
   - [Prep work](#cm-prep)
@@ -25,7 +23,7 @@ If you're already familiar with Docker and/or would like to contribute to our Do
 3. **Get the Docker images** for the Library Simplified Circulation Manager. Run:
 
     ```sh
-    $ sudo docker pull nypl/circ-deploy && sudo docker pull nypl/circ-scripts
+    $ sudo docker pull nypl/circ-webapp && sudo docker pull nypl/circ-scripts
     ```
 
 ## <a name='cm-host'></a>Running Circulation Manager containers
@@ -81,21 +79,21 @@ Docker has fantastic documentation to get more familiar with its command line to
 
 ### <a name='cm-app'></a>Deploying the App
 
-Using an `nypl/circ-deploy` container deploys the OPDS feeds expected by the SimplyE client applications. Read [the environment variable details below](#cm-env) before running the following script; you will likely need to alter it to meet your needs.
+Using an `nypl/circ-webapp` container deploys the OPDS feeds expected by the SimplyE client applications. Read [the environment variable details below](#cm-env) before running the following script; you will likely need to alter it to meet your needs.
 
 #### Example `docker run` script
 
 ```sh
-$ sudo docker run --name circ-deploy \
+$ sudo docker run --name circ-webapp \
     -d -p 80:80 \
     -e SIMPLIFIED_PRODUCTION_DATABASE='postgres://[username]:[password]@[host]:[port]/[database_name]' \
     -e SIMPLIFIED_DB_TASK="migrate" \
-    nypl/circ-deploy
+    nypl/circ-webapp
 ```
 
 #### What It Does
 
-The script above runs the container in detached mode (`-d`), binding its port 80 to your server's port 80 (`-p`), connecting it to your PostgreSQL database `-e SIMPLIFIED_PRODUCTION_DATABASE`) and calling it "circ-deploy". Unless you've been running a scripts container for while, when you visit your server through a browser, you'll see a very sparse OPDS feed. If the database you've connected in your configuration has never been used before, use `-e` to set the optional argument `SIMPLIFIED_DB_TASK` to `'init'`. This will keep track of the state of the database you've created and create an alias on your Elasticsearch cluster, allowing database updates to be easily managed with scripts.
+The script above runs the container in detached mode (`-d`), binding its port 80 to your server's port 80 (`-p`), connecting it to your PostgreSQL database `-e SIMPLIFIED_PRODUCTION_DATABASE`) and calling it "circ-webapp". Unless you've been running a scripts container for while, when you visit your server through a browser, you'll see a very sparse OPDS feed. If the database you've connected in your configuration has never been used before, use `-e` to set the optional argument `SIMPLIFIED_DB_TASK` to `'init'`. This will keep track of the state of the database you've created and create an alias on your Elasticsearch cluster, allowing database updates to be easily managed with scripts.
 
 #### Troubleshooting
 
@@ -103,14 +101,14 @@ You'll want to check the logs of your container (`/var/log/nginx/error.log` and 
 
 ```sh
 # check logs of the database task and running supervisor processes
-$ sudo docker logs circ-deploy
+$ sudo docker logs circ-webapp
 
 # check logs inside the container
-$ sudo docker exec circ-deploy cat /var/log/nginx/error.log | less
-$ sudo docker exec circ-deploy cat /var/log/uwsgi/uwsgi.log | less
+$ sudo docker exec circ-webapp cat /var/log/nginx/error.log | less
+$ sudo docker exec circ-webapp cat /var/log/uwsgi/uwsgi.log | less
 
 # restart the application
-$ sudo docker exec circ-deploy touch uwsgi.ini
+$ sudo docker exec circ-webapp touch uwsgi.ini
 ```
 
 You can hop into a running container at any time with the command: `$ sudo docker exec -it circ /bin/bash`
@@ -146,7 +144,7 @@ Use [this documentation](https://github.com/NYPL-Simplified/Simplified/wiki/Conf
 
 ### <a name='cm-success'></a>*Evaluating Success*
 
-If your Docker containers are running successfully, you should have a `/var/log/simplified` directory full of logfiles in your circ-scripts container, and you should be able to visit your server's domain and see an OPDS feed from circ-deploy. If either of these things aren't occurring, use the troubleshooting details above to check `var/log/cron.log` or the logfiles in `/var/log/simplified` for circ-scripts and/or `/var/log/uwsgi/uwsgi.log` or `/var/log/nginx/error.log`.
+If your Docker containers are running successfully, you should have a `/var/log/simplified` directory full of logfiles in your circ-scripts container, and you should be able to visit your server's domain and see an OPDS feed from circ-webapp. If either of these things aren't occurring, use the troubleshooting details above to check `var/log/cron.log` or the logfiles in `/var/log/simplified` for circ-scripts and/or `/var/log/uwsgi/uwsgi.log` or `/var/log/nginx/error.log`.
 
 ## Support Containers (for use in development or testing)
 ### <a name='es'></a>*Elasticsearch*
@@ -175,16 +173,16 @@ While we do **not** recommend you run Elasticsearch from a Docker container perm
 
 While we do **not** recommend you run Postgres from a Docker container permanently, you may want to get up and running with a throwaway database. Postgres isn't installed via the Dockerfile, so the best way to connect to Postgres will be through another container. Here's how:
 
-1. **Get the Docker image** for Postgres 9.4 or 9.5:
+1. **Get the Docker image** for Postgres 12:
 
     ```sh
-    $ sudo docker pull postgres:9.5
+    $ sudo docker pull postgres:12
     ```
 
 2. **Create a Postgres container,** and grab its IP Address. Run:
 
     ```sh
-    $ sudo docker run -d --name pg postgres:9.5        # create a postgres container
+    $ sudo docker run -d --name pg postgres:12        # create a postgres container
     $ sudo docker ps                                   # confirm that it's running
     # note its IP address
     $ sudo docker inspect pg --format="{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}"
