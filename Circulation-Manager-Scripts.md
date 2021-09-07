@@ -1,4 +1,4 @@
-# Periodic and Manual Server-side Scripts
+# Periodic Server-side Scripts in the Circulation Manager
 
 ## Overview
 
