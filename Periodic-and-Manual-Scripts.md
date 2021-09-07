@@ -68,7 +68,7 @@ Timeline Monitor scripts (which are all also Collection Monitors, via multiple i
 
 #### Sweep Monitors
 
-Sweep Monitors are specialized Collection Monitors which audit and potentially update every item in a Collection (or in some cases an entire database table). In contrast to tasks which look for records marked for attention, these are checks which must be run on every record periodically. For example, the 
+Sweep Monitors are specialized Collection Monitors which audit and potentially update every item in a Collection (or in some cases an entire database table). In contrast to tasks which look for records marked for attention, these are checks which must be run on every record periodically.
 
 #### Reapers
 
@@ -77,6 +77,10 @@ Reaper scripts remove or update records which have become incorrect due to passi
 Other uses for reaper scripts are to remove works we no longer have rights to loan, delete old or invalid cached versions of OPDS feeds, delete unused credentials for removed system integrations, etc.
 
 _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.axis.AxisCollectionReaper`, while others are derived from the `ReaperMonitor` class, such as `CredentialReaper`._
+
+#### Scrubber Monitors
+
+Where reapers remove entire records, a Scrubber deletes the content of one or more fields in a record, according to a set of redaction rules. For instance, a Scrubber Monitor might be used to remove location information from a record after a year, but otherwise leave the record intact. 
 
 ## Periodic / Automated Scripts, by Frequency
 
@@ -119,6 +123,7 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Schedule:** `*/10 * * * *` _(Every 10th minute)_
 
 **Notes:**
+
   * Because the Metadata Wrangler is currently deprecated, scripts related to it run perform no work.
 
 --------------------------------
@@ -167,6 +172,7 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Monitor the Overdrive collections by going through the recently changed list._
 **Schedule:** `*/15 * * * *` _(Every 15th minute)_
 **Notes:**
+
   * A Collection Monitor / Timeline Monitor script responsible for querying the Overdrive API for updates to bibliographic metadata.
   * The Overdrive API allows you to specify a time delta backwards from the present, and in response gives you a list of all Overdrive identifiers that have changed during that period. Once we obtain that list, we separately query for the metadata of those works, to find updates to apply to our records.
 
@@ -179,6 +185,9 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Schedule:** `*/15 * * * *` _(Every 15th minute)_
 
 **Notes:**
+
+* For each work a Library licenses from Overdrive, there are _N_ concurrent checkouts available. When the work is checked out, the number of checkouts is updated on the Overdrive servers via API. However, the available license count is not immediately reflected everywhere in SimplyE.
+* This reaper script is responsible for iterating all Overdrive works, and updating records in SimplyE to reflect the current state of that work, including the number of available checkouts.
 
 
 ### Scripts that run multiple times per day
@@ -203,6 +212,11 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 */3 * * *` _(At minute 0, every 3rd hour)_
 
+**Notes:**
+
+* Whenever this script runs, it will re-classify any work which does not currently have a relevant record in `workcoveragerecords`. Other scripts may queue a work for classification by deleting from that table.
+* Works are classified on a number of axes, including audience, genre, etc. The end result of the classification process is sent to elasticsearch, to help sort works during search.
+
 --------------------------------
 
 #### `work_presentation_editions`
@@ -210,6 +224,14 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Re-generate presentation editions of any Works that need it._
 
 **Schedule:** `0 */3 * * *` _(At minute 0, every 3rd hour)_
+
+**Notes:**
+
+* Every work has a "presentation edition," which is used as the canonical display version of the work when it appears in client applications. When information about a work changes, it may be necessary to regenerate its presentation edition.
+* Typically the presentation edition is regenerated if one of two things occurs:
+  * a work's distributor updates the metadata of that work
+  * a librarian makes edits to the metadata of the work
+* Whenever there are multiple data sources for a work, a presentation edition is synthesized by combining the data sources, with each data source having a weight that determines how to use it when building the presentation edition.
 
 --------------------------------
 
@@ -219,6 +241,10 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 */4 * * *` _(At minute 0, every 4th hour)_
 
+**Notes:**
+
+* Since Overdrive acquired RBDigital, this script's functionality has been superceded by the various Overdrive scripts. It will likely be removed in a future release.
+
 --------------------------------
 
 #### `bibliotheca_purchase_monitor`
@@ -226,6 +252,11 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Ask the Bibliotheca API about license purchases, potentially purchases that happened many years in the past._
 
 **Schedule:** `0 */5 * * *` _(At minute 0, every 5th hour)_
+
+**Notes:**
+
+* This script looks for works that have been recently added to the collection via Bibliotheca.
+* It asks the Bibliotheca API about one day of acquisitions at a time, and for each new Bibliotheca ID it will create empty work records. Once the ID is in the system, a separate process will eventually backfill the data for that work and create a presentation edition.
 
 --------------------------------
 
@@ -243,6 +274,12 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `5 */6 * * *` _(At minute 5, every 6th hour)_
 
+**Notes:**
+
+* Normal ODL is intended to allow a vendor to share information with a Circulation Manager. Shared ODL allows one Circulation Manager instance to connect to a different Circulation Manager instance.
+* An example use case would be a state library association setting up a Circulation Manager for their statewide collection, into which they import a normal ODL feed, and set up a collection based on it as a shared ODL source. Libraries which belong to the association (some or all of whom are running their own Circulation Managers), then use shared ODL to source that collection's information from the state association's Circulation Manager.
+* This enables hold management for shared collections. Normal ODL has no concept of a hold, expecting individual systems to handle that according to their own rules. Under shared ODL, the library Circulation Managers periodically ask the state association Circulation Manager about availability via this script and updates the local data accordingly.
+
 --------------------------------
 
 #### `odl_hold_reaper`
@@ -250,6 +287,11 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Check for ODL holds that have expired and delete them._
 
 **Schedule:** `0 */8 * * *` _(At minute 0, every 8th hour)_
+
+**Notes:**
+
+* On a Circulation Manager which is the source of a shared ODL feed (such as a state library association's CM instance), this script will look for holds which have expired and remove them.
+
 
 
 ### Scripts that run once a day
@@ -260,6 +302,10 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 0 * * *` _(At minute 0 of hour 0)_
 
+**Notes:**
+
+* It can be expensive to impute the size of a custom list in real time, and it isn't something that changes frequently. This script updates the count of items in every custom list.
+
 --------------------------------
 
 #### `search_index_clear`
@@ -267,6 +313,10 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Mark all Works as having out-of-date search index entries.This guarantees that the search index is periodically rebuilt from scratch, providing automatic recovery from bugs and major metadata changes._
 
 **Schedule:** `10 0 * * *` _(At minute 10 of hour 0)_
+
+**Notes:**
+
+* This script invalidates every entry in the search index, and is run once per day. The index itself is not destroyed, but by invalidating the index entries of all works in `workcoveragerecords`, we guarantee that the index entry for each one will be refreshed at least daily.
 
 --------------------------------
 
@@ -276,6 +326,10 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 1 * * *` _(At minute 0 of hour 1)_
 
+**Notes:**
+
+* This script generates incremental MARC records and uploads them to an S3 bucket, in case a library wants to take data from their Circulation Manager and upload it to their ILS.
+
 --------------------------------
 
 #### `database_reaper`
@@ -283,6 +337,13 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Remove miscellaneous expired things (Credentials, CachedFeeds, Loans, etc.) from the database._
 
 **Schedule:** `0 2 * * *` _(At minute 0 of hour 2)_
+
+**Notes:**
+
+* Acts as an umbrella script for a number of similar reaper jobs.
+* Used principally when a model class includes a timestamp field, and has rules for how old that timestamp can be before the record is expired and should be deleted.
+* The reapers run by this are child classes of `ReaperMonitor`, and each child class defines the model/table, the name of the timestamp field, and the maximum age of a record.
+* There is a registry of reaper monitors and scrubber monitors, and all of the registered classes are run by this script.
 
 --------------------------------
 
@@ -307,6 +368,8 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Monitor the Axis collection by looking for books that have been removed._
 
 **Schedule:** `0 4 * * *` _(At minute 0 of hour 4)_
+
+---------------
 
 #### `opds_for_distributors_import_monitor`
 
@@ -402,6 +465,11 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `30 22 * * *` _(At minute 30 of hour 22)_
 
+**Notes:**
+
+* In the `Subjects` model, there is a boolean field named `checked`. This script looks for subjects whose `checked` value is `False`, and reclassifies all works that fall under that subject.
+* This script is typically triggered by a database migration related to a set of changed rules around subject matter classification. As an example, at one point we had an incorrect rule set for classifying "Urban Fiction" and "Urban Fantasy," leading to works being incorrectly classified and indexed. We updated the classification rules, then created a database migration which set the `checked` field to `False` for those subjects. The next time this script ran, it reclassified all works related to those subjects.
+
 --------------------------------
 
 #### `opds_entry_coverage`
@@ -409,6 +477,12 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Make sure all presentation-ready works have up-to-date OPDS entries._
 
 **Schedule:** `40 22 * * *` _(At the 40th minute of hour 22)_
+
+**Notes:**
+
+* Normally when there is a change to a book's metadata or its presentation edition, we immediately generate a new cached OPDS entry for it. Consequently this script often has no work, unless a database migration has cleared cached feeds or changed the rules by which they are generated.
+* This script will run for works which do not have corresponding records in `workcoveragerecords`.
+* As an example of migrations which create work for this script, see [`20180117-regenerate-opds-for-dc-issued.sql`](https://github.com/NYPL-Simplified/server_core/blob/1d39c85f98cd8d75a0357937b44318dace52f535/migration/20180117-regenerate-opds-for-dc-issued.sql) in the `server_core` repository.
 
 --------------------------------
 
@@ -418,6 +492,10 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 23 * * *` _(At minute 0 of hour 23)_
 
+**Notes:**
+
+* Since Overdrive acquired RBDigital, this script's functionality has been superceded by the various Overdrive scripts. It will likely be removed in a future release.
+
 --------------------------------
 
 #### `rbdigital_initial_import`
@@ -426,6 +504,10 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 23 * * *` _(At minute 0 of hour 23)_
 
+**Notes:**
+
+* Since Overdrive acquired RBDigital, this script's functionality has been superceded by the various Overdrive scripts. It will likely be removed in a future release.
+
 --------------------------------
 
 #### `marc_record_coverage`
@@ -433,6 +515,11 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 **Description:** _Make sure all presentation-ready works have up-to-date MARC records._
 
 **Schedule:** `40 23 * * *` _(At the 40th minute of hour 23)_
+
+**Notes:**
+
+* MARC records represent bibliographic information, and may be in binary format or XML. This script is responsible for generating a MARC record for any work which does not have a corresponding record in the `workcoveragerecords` table.
+* Since MARC records can contain library specific URLs, changing a library's configuration settings in the Circulation Manager can lead to MARC files needing to be regenerated.
 
 ### Scripts that run less than once a day
 
@@ -462,7 +549,7 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 #### `opds_for_distributors_reaper_monitor`
 
-**Description:** _Update the circulation manager server with to remove books that have been removed from OPDS for distributors collections._
+**Description:** _Update the circulation manager server to remove books that have been removed from OPDS for distributors collections._
 
 **Schedule:** `0 0 2 * *` _(At minute 0 of hour 0 on the 2nd day of the month)_
 
@@ -486,4 +573,7 @@ _Note: Some reaper scripts are specialized `SweepMonitor` classes, such as `api.
 
 **Schedule:** `0 0 * * 0` _(At minute 0 of hour 0 on Sundays)_
 
-## Manually Executed Scripts
+**Notes:**
+
+* SimplyE may display recommendations on a work's detail page of other, related works. Those recommendations come from Novelist, a paid service.
+* Once a week, we make a large request to the Novelist API for every ebook ISBN in the system, in order to register those with Novelist. Then, when someone is actually using the app and requests a book detail page, we make a separate request for recommendations of related books in our collections.
