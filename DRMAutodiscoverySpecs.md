@@ -140,6 +140,7 @@ defined:
 | Short string | URI | Description |
 | ------------ | --- | ----------- |
 | ACS | http://librarysimplified.org/terms/drm/scheme/ACS | Adobe ACS |
+| AxisNow | http://librarysimplified.org/terms/drm/scheme/AxisNow | Baker & Taylor AxisNow |
 | URMS | http://librarysimplified.org/terms/drm/scheme/URMS | Sony URMS |
 | LCP | http://readium.org/2014/01/lcp | Readium LCP |
 | FAE | http://librarysimplified.org/terms/drm/scheme/FAE | Findaway Audio Engine |
