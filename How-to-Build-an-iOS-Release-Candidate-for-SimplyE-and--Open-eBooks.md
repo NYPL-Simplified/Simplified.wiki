@@ -6,8 +6,8 @@ For releasing we follow the standard [Git Flow](https://nvie.com/posts/a-success
 
 As an example, let's assume we're releasing version `SimplyE 3.6.0`. For Open eBooks, an identical flow applies: just replace "SimplyE" with "Open eBooks".
 
-1. Note: in order for [our CI](https://github.com/NYPL-Simplified/Simplified/wiki/iOS-CI-CD) to upload a build to TestFlight, it will need a valid Apple login session, which we create via Fastlane. Since this login session expires after 1 month, it might be a good idea to [refresh it](https://github.com/NYPL-Simplified/Simplified/wiki/iOS-CI-CD#ci-apple-2-factor-authentication-and-fastlane) if it has been that long.
-2. Clone the [official Simplified-iOS repo](https://github.com/NYPL-Simplified/Simplified-iOS/)
+1. Note: in order for [our CI](https://github.com/NYPL-Simplified/Simplified/wiki/iOS-CI-CD) to upload a build to TestFlight, it will need a valid Apple login session, which we create via Fastlane. Since this login session expires after 1 month, it might be a good idea to [check and refresh it](https://github.com/NYPL-Simplified/Simplified/wiki/iOS-CI-CD#ci-apple-2-factor-authentication-and-fastlane) if it has been that long.
+2. Clone the [official Simplified-iOS repo](https://github.com/NYPL-Simplified/Simplified-iOS/) if you haven't already.
 3. For a regular release, checkout `develop`, per Git Flow.
     - For a hotfix release, checkout `master` instead (also per Git Flow)
 4. Create a new release branch, e.g. `git checkout -b release/[simplye|openebooks]/3.6.0` if not present already. Push the branch upstream. Since we did not increase the build number, the version check step in the main [GitHub Action "SE / OE build" workflow](https://github.com/NYPL-Simplified/Simplified-iOS/actions/workflows/archive-and-upload.yml) should abort the actual build.
