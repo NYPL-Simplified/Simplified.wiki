@@ -74,11 +74,10 @@ When touching existing code, match the code style of the file you're working on,
 
 1. Get approval for Product team to freeze the code for a new release, making sure which main features and bug fixes need to be included.
 2. Based on commit history on the `develop` branch, compile a detailed list of all tickets that are going to be included in the release. A quick way to do this is by using GitHub [Compare](https://github.com/NYPL-Simplified/Simplified-iOS/compare) feature, as if you were to create a PR from `develop` to the most recent release tag.
-3. Ensure all user stories and _required_ tickets were individually QA'ed and marked Ready for Prod. Do not continue otherwise! Ideally _all_ tickets should be Ready for Prod before starting a RC build, but it's acceptable if a bug fix still needs QA.
+3. Ensure that all user stories and _required_ tickets were individually QA'ed and marked Ready for Prod. Do not continue otherwise! Ideally _all_ tickets should be Ready for Prod before starting a RC build, but it's acceptable if a non-critical bug-fix still needs QA.
 4. Send the full ticket list to the Product team so that they can build the official __What's New__ text to be added to the App Store listing. Also double-check with them if there are any new screenshots that should be added to the App Store listing.
-5. [Build a first Release Candidate (RC)](https://github.com/NYPL-Simplified/Simplified/wiki/How-to-Build-an-iOS-Release-Candidate-for-SimplyE-and--Open-eBooks) for TestFlight distribution.
-6. Submit build to QA for Regression testing. Always use TestFlight for RC builds, because those will be the same exact binaries that will 
-be distributed in the wild. You also avoid any late code signing issues by doing this.
+5. [Build a first Release Candidate (RC)](https://github.com/NYPL-Simplified/Simplified/wiki/How-to-Build-an-iOS-Release-Candidate-for-SimplyE-and--Open-eBooks) for TestFlight distribution. (Always use TestFlight for RC builds, because those will be the same exact binaries that will be distributed in the wild. You also avoid any late code signing issues by doing this.)
+6. Send out an email including Product team, QA, iOS eng + mobile lead letting people know that the given build (version + build number) is available for Regression testing. Mention all the tickets included in the build. Remind everyone that the code is frozen and we'll only accept critical bug fixes at this point.
 7. If critical bugs are found, fix them on the release branch (per normal [git flow](https://nvie.com/posts/a-successful-git-branching-model/) process).
 8. Once the RC build passes the regression and all tickets are Ready for Prod, submit build to Apple for review. Select Phased release and Hold for manual developer release.
 9. Once Apple approves it, and with Product team approval, manually release build to the App Store.
