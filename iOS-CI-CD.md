@@ -11,11 +11,11 @@ We want to ensure that SimplyE and Open eBooks can be built successfully at all 
 - [Unit Tests](#unit-tests-workflow): This workflow builds both apps and runs their related unit tests on the simulator.
 - [Non-DRM build](#non-drm-build-workflow): This builds SimplyE without DRM support. This is important because the code to enable DRM support is not publicly available, while SimplyE is, and we want to ensure everyone can pick up the code and build a usable version of the app.
 
-## Facilitation of Testing and Releasing
+## Build Distribution for QA and App Store
 
-We want to make available the most up-to-date version of SimplyE to our QA teams every time there's a change made to its code. To this end we have implemented the following workflow:
+We want to make available the most up-to-date version of SimplyE to our QA teams every time there's a change made to its code, and to the App Store for wide distribution. To this end we have implemented the following workflow:
 
-- [SimplyE and Open eBooks Build](#simplye-build-workflow): after first verifying whether we need to build a new binary for either app, it archives SimplyE and/or Open eBooks, exports them for Ad-Hoc, and uploads them to the [iOS-binaries repo](https://github.com/NYPL-Simplified/ios-binaries). For release branches, it also uploads them to TestFlight for App Store distribution. This workflow is triggered for every commit to `develop` and release branches.
+- [SimplyE and Open eBooks Build](#simplye-build-workflow): after first verifying whether we need to build a new binary for either app, it archives SimplyE and/or Open eBooks, exports them for Ad-Hoc, and uploads them to the [iOS-binaries repo](https://github.com/NYPL-Simplified/ios-binaries). For release branches, it also uploads them to TestFlight for App Store distribution. This workflow is triggered for every commit to `develop` and for feature and release branches.
 
 # Workflows in Detail
 
@@ -37,17 +37,17 @@ The rest of the workflow follows pretty closely the [manual build process](https
 
 This workflow builds the apps with DRM support for the simulator and runs the unit tests. In addition to the non-DRM build we also checkout the private repos, and build the apps / unit tests with a similar script.
 
-### Carthage Build Issues and Workaround
+### Carthage Build Issues and Workarounds
 
 You'll notice that this workflow explicitly checks out the NYPLAEToolkit dependency, which is a private repo normally managed via Carthage in a non-CI environment. It also uses a third-party GitHub Action to build Carthage instead of our own [`build-carthage.sh`](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/build-carthage.sh) script. Our script in fact fails for 2 reasons in a CI context:
 
 1. it seems impossible to pass the authentication token "inside" the Carthage environment so that it can fetch the private repos. In a local dev machine we'd use SSH keys but for GitHub Actions [this is not recommended](https://docs.github.com/en/free-pro-team@latest/actions/learn-github-actions/security-hardening-for-github-actions#considering-cross-repository-access) (except for Deploy Keys, which however require access to a server, which I did not have). Luckily, a 3rd party developer built a custom Carthage action that can take care of doing the Carthage bootstrap, handling authentication once it's provided with a PAT.
 
-2. But... that's not enough. As you can see from our [`build-carthage.sh`](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/build-carthage.sh) script, our Carthage build is not the normal bootstrap and it's actually split in 3 steps: checkout, fetch binary of proprietary AudioEngine library, and then build Carthage. That 2nd step (AudioEngine) can only be performed after checkout, because it involves using a script that resides inside the private NYPLAEToolkit repo. And it must be performed before compiling the Carthage code. So the workaround is to manually checkout NYPLAEToolkit, invoke the `fetch-audioengine.sh` script, and only then build Carthage using the custom GitHub action discussed in the previous point.
+2. But... that's not enough. As you can see from our [`build-carthage.sh`](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/build-carthage.sh) script, our Carthage build first has to fetch the binary for the AudioEngine library, symlink it so that both the main application project and the private NYPLAEToolkit framework can use it, and only after that we can bootstrap carthage. 
 
 ## [SimplyE and Open eBooks Build Workflow](https://github.com/NYPL-Simplified/Simplified-iOS/actions/workflows/archive-and-upload.yml)
 
-This workflow is divided into 2 steps. 
+This workflow is triggered every time a change is pushed to either the `develop` branch, or a `feature/**` or `release/**` branch. It is divided into 2 steps. 
 
 ### (1) Version Check Step
 
