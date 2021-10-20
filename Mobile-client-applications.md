@@ -60,7 +60,7 @@ Technical release process can be found in the [SimplyE Android Readme](https://g
 - https://github.com/NYPL-Simplified/DRM-iOS-Adobe
 - https://github.com/NYPL/tenprintcover-ios
 
-### Code style
+### iOS Code Style
 
 We use a mix of Swift and Objective-C when developing applications for iOS. New work should be done in Swift, whenever possible and appropriate. For example, if you need to write a significant amount of Objective-C code to fix a bug or extend a feature, we strongly prefer to write the same functionality in Swift, even if it costs a bit of refactoring work. 
 
@@ -70,7 +70,7 @@ Objective-C code should follow [Apple's Conventions](https://developer.apple.com
 
 When touching existing code, match the code style of the file you're working on, unless for some reason its code style differs greatly from the guidelines listed above. In that case, fix the formatting of the whole file if possible (filing a subtask on Jira) before adding new code to it.
 
-### Release Process
+### iOS Release Process
 
 1. Get approval for Product team to freeze the code for a new release, making sure which main features and bug fixes need to be included.
 2. Based on commit history on the `develop` branch, compile a detailed list of all tickets that are going to be included in the release. A quick way to do this is by using GitHub [Compare](https://github.com/NYPL-Simplified/Simplified-iOS/compare) feature, as if you were to create a PR from `develop` to the most recent release tag.
