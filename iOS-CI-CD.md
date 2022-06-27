@@ -29,7 +29,7 @@ SimplyE has various dependencies from other NYPL's and 3rd party projects. We ex
 
 This PAT is defined on the [Simplified-CI](https://github.com/simplified-ci) GitHub user: it's named "iOS Dev CI" and it has the minimum permissions needed, i.e. "repo" and "workflow" scope.
 
-After fetching the code we force usage of the Xcode 11.5 toolchain, because that's the last Xcode version known to work reliably with Carthage. At the time of this writing there are only workarounds for using Carthage with Xcode 12.
+After fetching the code we force usage of a specific version of the Xcode toolchain, because each new version of Xcode may break the build.
 
 The rest of the workflow follows pretty closely the [manual build process](https://github.com/NYPL-Simplified/Simplified-iOS/tree/develop#building-without-adobe-drm-nor-private-repos) that we have in the README.
 
