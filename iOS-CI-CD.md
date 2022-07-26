@@ -73,6 +73,12 @@ The code-signing requirements are satisfied by the [decode-install-secrets.sh](h
 
 2. The Ad Hoc and App Store provisioning profiles. To fetch these dynamically (differently from certificates, these can frequently change) we use [Fastlane `sigh`](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/fastlane/Fastfile) (a name that says it all ;)). This is a fantastic tool that is also capable of installing the provisioning profiles so that Xcode can see them when it's time to use them. Simply copying them to the `$HOME/Library/MobileDevice/Provisioning Profiles` directory did not work in the context of GitHub Actions.
 
+#### Uploading the build
+
+Once the build is signed, it can be uploaded to either Firebase and/or TestFlight.
+
+The upload to Firebase is performed by the [firebase-upload-sh](https://github.com/NYPL-Simplified/Simplified-iOS/blob/develop/scripts/firebase-upload.sh) script. Note that this script uses a token that we store in the Certificates repo. This token is long-lived but may expire after a year, and in that case the upload step of the build will error out ([example](https://github.com/NYPL-Simplified/Simplified-iOS/runs/7510848620?check_suite_focus=true)). To regenerate it, install the Firebase CLI tools on your local machine and generate a new token using your google account, as described here: https://firebase.google.com/docs/cli#cli-ci-systems 
+
 The upload to TestFlight is performed by `fastlane deliver`.
 
 Obviously, `fastlane` tools need credentials with Apple to do their work. These are provided via the APPLEID_USERNAME and APPLEID_PASSWORD repo secrets. The values of these secrets are related to an Apple ID that we use only for CI. With it, we created an App Store Connect user ("Library Simplified-CI") giving it the minimum set of permissions ("Developer" role and "access to certs and provisioning profiles") so that Fastlane can work.
